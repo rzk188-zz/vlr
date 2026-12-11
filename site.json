@@ -1,1 +1,96 @@
-{"courseImages":{"oneOnOne":"https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/hero.webp","vod":"https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/vod.webp"},"courses":{"oneOnOne":{"desc":"即時互動","points":["與教練語音連線即時上課","靶場、死鬥與自訂對局實作糾正","課後附本週練習菜單","適合想改習慣、練槍法與道具"],"title":"1 對 1 課程"},"vod":{"desc":"彈性時間","points":["上傳你的對戰錄影連結","教練逐回合拆解決策與失誤","標好時間軸，重點一次講清楚","適合槍法到瓶頸、想靠決策上分"],"title":"VOD 檢討"}},"demoBanner":"目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。","faqs":[{"a":"1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。","q":"1 對 1 和 VOD 檢討差在哪？"},{"a":"可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。","q":"新手可以上課嗎？"},{"a":"預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。","q":"預約後多久會收到回覆？"},{"a":"把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。","q":"VOD 檢討的錄影要怎麼準備？"},{"a":"需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。","q":"可以改期或取消嗎？"}],"footerNote":"特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。","heroEyebrow":"VALORANT COACHING","heroImage":"https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/hero.webp","heroSubtitle":"不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。","heroTitle":"特戰英豪教學<br><span>1 對 1 教練</span>陪你上分","skills":[{"desc":"急停、預瞄與爆頭線，把對槍從碰運氣變成穩定輸出。","title":"瞄準與身法"},{"desc":"閃、煙與道具的點位和時機，讓技能真正幫到隊友進點。","title":"技能運用"},{"desc":"每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。","title":"地圖理解"},{"desc":"什麼時候買、什麼時候存，用經濟與回合節奏贏下槍法贏不了的回合。","title":"經濟局決策"},{"desc":"1 對多時用時間、聲音和站位換勝率，殘局不再慌。","title":"殘局處理"},{"desc":"清楚報點、喊戰術，讓隊友跟得上你的節奏。","title":"溝通與指揮"}],"steps":[{"desc":"依角色、專長與價格找到適合你的教練，先看完整介紹與教學風格。","title":"挑教師與課程"},{"desc":"選課型、日期與時段，填暱稱和聯絡方式送出，教練會收到通知。","title":"送出預約"},{"desc":"1 對 1 準時上線連線；VOD 檢討先準備好對戰錄影連結。","title":"準時上線開打"}]}
+{
+  "courseImages": {
+    "oneOnOne": "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/hero.webp",
+    "vod": "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/vod.webp"
+  },
+  "courses": {
+    "oneOnOne": {
+      "desc": "即時互動",
+      "points": [
+        "與教練語音連線即時上課",
+        "靶場、死鬥與自訂對局實作糾正",
+        "課後附本週練習菜單",
+        "適合想改習慣、練槍法與道具"
+      ],
+      "title": "1 對 1 課程"
+    },
+    "vod": {
+      "desc": "彈性時間",
+      "points": [
+        "上傳你的對戰錄影連結",
+        "教練逐回合拆解決策與失誤",
+        "標好時間軸，重點一次講清楚",
+        "適合槍法到瓶頸、想靠決策上分"
+      ],
+      "title": "VOD 檢討"
+    }
+  },
+  "demoBanner": "目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。",
+  "faqs": [
+    {
+      "a": "1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。",
+      "q": "1 對 1 和 VOD 檢討差在哪？"
+    },
+    {
+      "a": "可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。",
+      "q": "新手可以上課嗎？"
+    },
+    {
+      "a": "預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。",
+      "q": "預約後多久會收到回覆？"
+    },
+    {
+      "a": "把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。",
+      "q": "VOD 檢討的錄影要怎麼準備？"
+    },
+    {
+      "a": "需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。",
+      "q": "可以改期或取消嗎？"
+    }
+  ],
+  "footerNote": "特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。",
+  "heroEyebrow": "VALORANT COACHINGW",
+  "heroImage": "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/hero.webp",
+  "heroSubtitle": "不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。",
+  "heroTitle": "特戰英豪教學<br><span>1 對 1 教練</span>陪你上分",
+  "skills": [
+    {
+      "desc": "急停、預瞄與爆頭線，把對槍從碰運氣變成穩定輸出。",
+      "title": "瞄準與身法"
+    },
+    {
+      "desc": "閃、煙與道具的點位和時機，讓技能真正幫到隊友進點。",
+      "title": "技能運用"
+    },
+    {
+      "desc": "每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。",
+      "title": "地圖理解"
+    },
+    {
+      "desc": "什麼時候買、什麼時候存，用經濟與回合節奏贏下槍法贏不了的回合。",
+      "title": "經濟局決策"
+    },
+    {
+      "desc": "1 對多時用時間、聲音和站位換勝率，殘局不再慌。",
+      "title": "殘局處理"
+    },
+    {
+      "desc": "清楚報點、喊戰術，讓隊友跟得上你的節奏。",
+      "title": "溝通與指揮"
+    }
+  ],
+  "steps": [
+    {
+      "desc": "依角色、專長與價格找到適合你的教練，先看完整介紹與教學風格。",
+      "title": "挑教師與課程"
+    },
+    {
+      "desc": "選課型、日期與時段，填暱稱和聯絡方式送出，教練會收到通知。",
+      "title": "送出預約"
+    },
+    {
+      "desc": "1 對 1 準時上線連線；VOD 檢討先準備好對戰錄影連結。",
+      "title": "準時上線開打"
+    }
+  ]
+}
