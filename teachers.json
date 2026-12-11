@@ -270,6 +270,37 @@
         0
       ],
       "hidden": true
+    },
+    {
+      "id": 7,
+      "name": "新教師",
+      "rank": "鑽石",
+      "role": "決鬥者",
+      "agents": [],
+      "topics": [],
+      "rating": 5,
+      "reviewCount": 0,
+      "lessonsCount": 0,
+      "experienceYears": 1,
+      "pricePerHour": 500,
+      "vodPricePerHour": null,
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "weekdays": [
+        6
+      ],
+      "times": [
+        "20:00"
+      ],
+      "headline": "",
+      "intro": "",
+      "teachingStyle": "",
+      "accent": "#ff4655",
+      "photo": null,
+      "isDemo": false,
+      "hidden": false
     }
   ],
   "updatedAt": "2026-12-12"
