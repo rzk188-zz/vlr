@@ -55,7 +55,7 @@ if (t.photo) html += '<img src="' + esc(t.photo) + '" alt="' + esc(t.name) + ' �
 html += '<span class="overlay"></span>';
 if (t.isDemo) html += '<span class="badge-demo">' + (kind === "companion"? "示範陪玩師": "示範教師") + "</span>";
 html += '<span class="badge-rank cut7">' + esc(t.rank) + "</span>";
-html += '<span class="nameblock"><span class="nm">' + esc(t.name) + '</span><br><span class="sub">' + esc(t.role) + " · " + esc(t.headline) + "</span></span>";
+html += '<span class="nameblock"><span class="nm">' + esc(t.name) + '</span><br><span class="sub">' + esc(t.headline) + "</span></span>";
 return html;
 }
 try { var _cp = new URLSearchParams(location.search).get("course"); if (_cp === "vod" || _cp === "one_on_one") state.course = _cp; } catch (e) {}
@@ -97,7 +97,7 @@ var next = ns? "最近可上課：<b>" + esc(ns) + "</b>（" + esc(wds) + "）":
 return '<article class="tcard cut20">' +
 '<div class="portrait" data-open="' + t.id + '" role="button" tabindex="0" aria-label="查看 ' + esc(t.name) + ' 介紹">' + portraitHTML(t, "teacher") + "</div>" +
 '<div class="tbody">' +
-'<p class="meta"><span class="role">' + esc(t.role) + '</span><span class="star">★ ' + t.rating.toFixed(1) + "</span></p>" +
+'<p class="meta"><span class="star">★ ' + t.rating.toFixed(1) + "</span></p>" +
 '<p class="agents">主玩特務：' + esc(t.agents.join(" · ")) + "</p>" +
 '<div class="tags">' + t.topics.map(function (x) { return "<span>" + esc(x) + "</span>";}).join("") + "</div>" +
 '<p class="nextline">' + next + "</p>" +
@@ -133,7 +133,7 @@ var next = ns? "最近可陪玩：<b>" + esc(ns) + "</b>（" + esc(wds) + "）":
 return '<article class="tcard cut20">' +
 '<div class="portrait" data-open="' + t.id + '" role="button" tabindex="0" aria-label="查看 ' + esc(t.name) + ' 介紹">' + portraitHTML(t, "companion") + "</div>" +
 '<div class="tbody">' +
-'<p class="meta"><span class="role">' + esc(t.role) + '</span><span class="star">★ ' + t.rating.toFixed(1) + "</span><span>已接單 " + t.ordersCount + " 單</span></p>" +
+'<p class="meta"><span class="star">★ ' + t.rating.toFixed(1) + "</span><span>已接單 " + t.ordersCount + " 單</span></p>" +
 '<p class="agents">主玩特務：' + esc(t.agents.join(" · ")) + "</p>" +
 '<div class="tags">' + (t.tags || []).map(function (x) { return "<span>" + esc(x) + "</span>";}).join("") + "</div>" +
 '<p class="nextline">' + next + "</p>" +
@@ -182,7 +182,7 @@ document.getElementById("f-topic").placeholder = "例如：進點時機、殘局
 document.getElementById("f-note").textContent = "送出後教練會收到通知，並透過你留的聯絡方式與你確認。";
 document.getElementById("m-portrait").innerHTML = portraitHTML(t, "teacher");
 document.getElementById("m-name").textContent = t.name;
-document.getElementById("m-sub").textContent = t.rank + " · " + t.role + " · 主玩 " + t.agents.join(" · ");
+document.getElementById("m-sub").textContent = t.rank + " · 主玩 " + t.agents.join(" · ");
 document.getElementById("m-tags").innerHTML = t.topics.map(function (x) { return "<span>" + esc(x) + "</span>";}).join("");
 document.getElementById("m-intro").textContent = t.intro;
 document.getElementById("m-style").textContent = t.teachingStyle;
@@ -227,7 +227,7 @@ document.getElementById("f-topic").placeholder = "例如：想玩的模式、地
 document.getElementById("f-note").textContent = "送出後陪玩師會收到通知，並透過你留的聯絡方式與你確認。";
 document.getElementById("m-portrait").innerHTML = portraitHTML(t, "companion");
 document.getElementById("m-name").textContent = t.name;
-document.getElementById("m-sub").textContent = t.rank + " · " + t.role + " · 主玩 " + t.agents.join(" · ");
+document.getElementById("m-sub").textContent = t.rank + " · 主玩 " + t.agents.join(" · ");
 document.getElementById("m-tags").innerHTML = (t.tags || []).map(function (x) { return "<span>" + esc(x) + "</span>";}).join("");
 document.getElementById("m-intro").textContent = t.intro;
 document.getElementById("m-style").textContent = t.voiceStyle;

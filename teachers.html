@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>挑選教師｜特戰英豪教學 × 陪玩店</title>
-<meta name="description" content="挑選特戰英豪教練：依角色、課型與價格篩選教師，查看介紹並預約 1 對 1 課程或 VOD 檢討。">
+<meta name="description" content="挑選特戰英豪教練：依課型與價格篩選教師，查看介紹並預約 1 對 1 課程或 VOD 檢討。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
   <p class="cat-tag en">02 · 挑選教師</p>
   <p class="eyebrow en">COACHES</p>
   <h1>挑選教師</h1>
-  <p class="desc">依角色、課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。</p>
+  <p class="desc">依課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。</p>
   <div class="seg" role="group" aria-label="選擇課型" style="margin-top:18px">
       <button type="button" id="tg-one" aria-pressed="true">1 對 1 課程</button>
       <button type="button" id="tg-vod" aria-pressed="false">VOD 檢討</button>
@@ -49,13 +49,6 @@
       <option value="price-asc">價格低到高</option>
       <option value="price-desc">價格高到低</option>
     </select>
-  </div>
-  <div class="chips" id="role-chips" role="group" aria-label="依角色篩選">
-    <button type="button" class="chip" data-role="" aria-pressed="true">全部</button>
-    <button type="button" class="chip" data-role="決鬥者" aria-pressed="false">決鬥者</button>
-    <button type="button" class="chip" data-role="先鋒" aria-pressed="false">先鋒</button>
-    <button type="button" class="chip" data-role="控場者" aria-pressed="false">控場者</button>
-    <button type="button" class="chip" data-role="守衛" aria-pressed="false">守衛</button>
   </div>
   <p class="result-count" id="result-count"></p>
   <div class="grid" id="grid"><div class="loading">教師資料載入中…</div></div>
