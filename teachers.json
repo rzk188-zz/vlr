@@ -87,7 +87,8 @@
         4,
         6,
         0
-      ]
+      ],
+      "hidden": true
     },
     {
       "accent": "#9B6DFF",
@@ -132,7 +133,8 @@
         3,
         4,
         5
-      ]
+      ],
+      "hidden": true
     },
     {
       "accent": "#E8B33D",
@@ -177,7 +179,8 @@
         3,
         5,
         6
-      ]
+      ],
+      "hidden": true
     },
     {
       "accent": "#FF8A3D",
@@ -219,7 +222,8 @@
         2,
         4,
         6
-      ]
+      ],
+      "hidden": true
     },
     {
       "accent": "#4DA3FF",
@@ -263,7 +267,8 @@
         3,
         4,
         0
-      ]
+      ],
+      "hidden": true
     }
   ],
   "updatedAt": "2026-12-12"
