@@ -107,6 +107,15 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
     <input type="password" id="token-input" placeholder="github_pat_…" autocomplete="off">
     <div style="margin-top:14px"><button type="button" class="btn" id="login-btn">連接並載入資料</button></div>
     <div class="msg" id="auth-msg"></div>
+    <div class="note" id="auth-fix" style="display:none">
+      <b>這把權杖只能讀取、不能發布。</b>登入成功不代表可以發布：GitHub 回報這把權杖對 vlr 沒有寫入權限（push = false），通常是 Contents 只設成 Read-only。修法：
+      <ol class="steps-list" style="margin-top:8px">
+        <li>開 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 權杖列表</a>，點這把權杖</li>
+        <li>確認 Repository access 有勾選 <code>rzk188-zz/vlr</code></li>
+        <li>把 Repository permissions 的 <b>Contents</b> 改成 <b>Read and write</b>，按 Update token</li>
+        <li>回到這一頁按「連接並載入資料」重新檢查（權杖不用換）</li>
+      </ol>
+    </div>
     <div class="note">安全說明：Token 只會存在這台裝置瀏覽器的 localStorage 裡，只會送到 <code>api.github.com</code>，不會傳到其他地方。請勿在公用電腦使用；不用時請登出並到 GitHub 刪除該 Token。</div>
   </div>
 </div>
@@ -242,21 +251,38 @@ function buildBinaryPutPayload(base64Content, message) {
 function ghHeaders(token) {
   return { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
 }
-function ghError(status, data) {
+function acceptedPermissions(headers) {
+  try {
+    if (!headers) return "";
+    if (typeof headers.get === "function") return headers.get("x-accepted-github-permissions") || "";
+    return headers["x-accepted-github-permissions"] || "";
+  } catch (e) { return ""; }
+}
+function ghError(status, data, headers) {
   var msg = "GitHub API " + status + (data && data.message ? ": " + data.message : "");
   if (status === 401) msg += "（權杖無效或已過期，請重新建立權杖）";
-  else if (status === 403) msg += "（權限不足：請到 GitHub → Settings → Developer settings → Fine-grained tokens，編輯這把權杖，把 Repository permissions 的 Contents 改成 Read and write，再回來發布）";
+  else if (status === 403) msg += "（權限不足：請到 GitHub → Settings → Developer settings → Fine-grained tokens，編輯這把權杖，確認 Repository access 有勾選 rzk188-zz/vlr，並把 Repository permissions 的 Contents 改成 Read and write，再回來發布）";
   else if (status === 404) msg += "（找不到 repo：請確認權杖的 Repository access 有勾選 rzk188-zz/vlr）";
+  var accepted = acceptedPermissions(headers);
+  if (accepted) msg += "（GitHub 要求的權限：" + accepted + "）";
   var e = new Error(msg);
   e.status = status;
   e.data = data;
   return e;
 }
+/* GET /repos/{owner}/{repo} returns permissions.push for the token's access.
+   push === false means the token can read but cannot publish (Contents read-only). */
+function tokenCanPublish(repoData) {
+  return !!(repoData && repoData.permissions && repoData.permissions.push === true);
+}
+function tokenIsReadOnly(repoData) {
+  return !!(repoData && repoData.permissions && repoData.permissions.push === false);
+}
 function ghGetFile(fetchFn, token, path) {
   return fetchFn(GH_API + "/repos/" + GH_REPO + "/contents/" + path + "?ref=main", { headers: ghHeaders(token) })
     .then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (data) {
-        if (!r.ok) throw ghError(r.status, data);
+        if (!r.ok) throw ghError(r.status, data, r.headers);
         return { sha: data.sha, text: b64decodeUtf8(data.content || "") };
       });
     });
@@ -269,9 +295,9 @@ function ghPutFile(fetchFn, token, path, contentStr, sha, message) {
   }).then(function (r) {
     return r.json().catch(function () { return {}; }).then(function (data) {
       if (r.status === 409 || r.status === 422) {
-        var e = ghError(r.status, data); e.conflict = true; throw e;
+        var e = ghError(r.status, data, r.headers); e.conflict = true; throw e;
       }
-      if (!r.ok) throw ghError(r.status, data);
+      if (!r.ok) throw ghError(r.status, data, r.headers);
       return { sha: data.content && data.content.sha, commitSha: data.commit && data.commit.sha };
     });
   });
@@ -283,7 +309,7 @@ function ghPutBinary(fetchFn, token, path, base64Content, message) {
     body: JSON.stringify(buildBinaryPutPayload(base64Content, message))
   }).then(function (r) {
     return r.json().catch(function () { return {}; }).then(function (data) {
-      if (!r.ok) throw ghError(r.status, data);
+      if (!r.ok) throw ghError(r.status, data, r.headers);
       return { sha: data.content && data.content.sha, commitSha: data.commit && data.commit.sha };
     });
   });
@@ -322,7 +348,7 @@ function splitList(str) {
   return String(str || "").split(/[,，、]/).map(function (x) { return x.trim(); }).filter(Boolean);
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, buildPutPayload: buildPutPayload, buildBinaryPutPayload: buildBinaryPutPayload, ghGetFile: ghGetFile, ghPutFile: ghPutFile, ghPutBinary: ghPutBinary, publishOne: publishOne, parseRank: parseRank, composeRank: composeRank, todayISO: todayISO, splitList: splitList, RANKS: RANKS, RANK_ORDER: RANK_ORDER };
+  module.exports = { b64encodeUtf8: b64encodeUtf8, b64decodeUtf8: b64decodeUtf8, buildPutPayload: buildPutPayload, buildBinaryPutPayload: buildBinaryPutPayload, ghGetFile: ghGetFile, ghPutFile: ghPutFile, ghPutBinary: ghPutBinary, publishOne: publishOne, ghError: ghError, tokenCanPublish: tokenCanPublish, tokenIsReadOnly: tokenIsReadOnly, parseRank: parseRank, composeRank: composeRank, todayISO: todayISO, splitList: splitList, RANKS: RANKS, RANK_ORDER: RANK_ORDER };
 }
 </script>
 <script>
@@ -384,7 +410,7 @@ function showAuthMsg(kind, text) {
 function validateToken(token) {
   return fetchFn(GH_API + "/repos/" + GH_REPO, { headers: ghHeaders(token) }).then(function (r) {
     return r.json().catch(function () { return {}; }).then(function (data) {
-      if (!r.ok) throw ghError(r.status, data);
+      if (!r.ok) throw ghError(r.status, data, r.headers);
       return data;
     });
   });
@@ -392,14 +418,20 @@ function validateToken(token) {
 function enterApp(repoData) {
   $("auth-view").style.display = "none";
   $("app-view").style.display = "block";
-  $("repo-info").textContent = "已連接 " + (repoData.full_name || GH_REPO);
+  $("repo-info").textContent = "已連接 " + (repoData.full_name || GH_REPO) + (tokenCanPublish(repoData) ? "（發布權限 ✓）" : "");
   loadAll();
 }
 function login(token, fromStorage) {
-  showAuthMsg("warn", "連接中…");
+  showAuthMsg("warn", "連接中…檢查發布權限…");
+  $("auth-fix").style.display = "none";
   validateToken(token).then(function (repoData) {
     state.token = token;
     try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+    if (tokenIsReadOnly(repoData)) {
+      showAuthMsg("err", "連接成功，但這把權杖沒有發布權限（只能讀取）。請照下方步驟把 Contents 改成 Read and write，再按一次「連接並載入資料」。");
+      $("auth-fix").style.display = "block";
+      return;
+    }
     enterApp(repoData);
   }).catch(function (err) {
     if (fromStorage) { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
@@ -408,6 +440,7 @@ function login(token, fromStorage) {
 }
 $("login-btn").addEventListener("click", function () {
   var t = $("token-input").value.trim();
+  if (!t) { try { t = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {} }
   if (!t) { showAuthMsg("err", "請先貼上 GitHub Token。"); return; }
   login(t, false);
 });
@@ -792,6 +825,26 @@ function validateTeachers() {
   return "";
 }
 function publish() {
+  var dirty = dirtySections();
+  if (!dirty.length) return;
+  var btn0 = $("publish-btn");
+  btn0.disabled = true;
+  btn0.textContent = "檢查權限…";
+  validateToken(state.token).then(function (repoData) {
+    if (tokenIsReadOnly(repoData)) {
+      btn0.textContent = "發布到網站";
+      btn0.disabled = !dirtySections().length;
+      setPubStatus("發布已中止：這把權杖目前只能讀取、沒有寫入權限（push = false），所以沒有送出任何變更。請在另一個分頁到 GitHub 權杖設定把 Contents 改成 Read and write（確認有勾選 rzk188-zz/vlr），改好後回到這一頁直接再按一次「發布到網站」就好，不用重新整理、也不用重新登入，你剛才的編輯都還在。", "err");
+      return;
+    }
+    doPublish();
+  }).catch(function (err) {
+    btn0.textContent = "發布到網站";
+    btn0.disabled = !dirtySections().length;
+    setPubStatus("發布前檢查失敗：" + esc(err.message || err) + "。變更尚未送出，請確認網路與權杖後再試。", "err");
+  });
+}
+function doPublish() {
   var dirty = dirtySections();
   if (!dirty.length) return;
   if (dirty.indexOf("teachers") !== -1) {
