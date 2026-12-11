@@ -824,12 +824,17 @@ function validateTeachers() {
   }
   return "";
 }
+window.addEventListener("error", function (ev) {
+  try { setPubStatus("發生錯誤：" + esc(ev.message || "未知錯誤") + "。請重新整理頁面後再試；若一直發生，請截圖這行訊息給助理。", "err"); } catch (e) {}
+});
 function publish() {
   var dirty = dirtySections();
   if (!dirty.length) return;
   var btn0 = $("publish-btn");
   btn0.disabled = true;
   btn0.textContent = "檢查權限…";
+  setPubStatus("正在發布…檢查權限中，請稍候。", "");
+  try { $("pub-status").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
   validateToken(state.token).then(function (repoData) {
     if (tokenIsReadOnly(repoData)) {
       btn0.textContent = "發布到網站";
@@ -837,7 +842,11 @@ function publish() {
       setPubStatus("發布已中止：這把權杖目前只能讀取、沒有寫入權限（push = false），所以沒有送出任何變更。請在另一個分頁到 GitHub 權杖設定把 Contents 改成 Read and write（確認有勾選 rzk188-zz/vlr），改好後回到這一頁直接再按一次「發布到網站」就好，不用重新整理、也不用重新登入，你剛才的編輯都還在。", "err");
       return;
     }
-    doPublish();
+    try { doPublish(); } catch (e2) {
+      btn0.textContent = "發布到網站";
+      btn0.disabled = !dirtySections().length;
+      setPubStatus("發布時發生錯誤：" + esc(e2.message || e2) + "。變更尚未送出，請重新整理頁面後再試。", "err");
+    }
   }).catch(function (err) {
     btn0.textContent = "發布到網站";
     btn0.disabled = !dirtySections().length;
