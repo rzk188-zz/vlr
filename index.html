@@ -231,7 +231,7 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
   <div class="nav-links">
     <a href="#skills" data-spy="intro">課程介紹</a>
     <a href="#teachers" data-spy="teachers">挑選教師</a>
-    <a href="#teachers" id="nav-companion" data-spy="companions">陪玩服務</a>
+    <a href="#companions" data-spy="companions">陪玩服務</a>
     <a href="#how" data-spy="how">上課流程</a>
     <a href="#faq" data-spy="faq">常見問題</a>
   </div>
@@ -240,7 +240,7 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
 <div class="catbar" role="navigation" aria-label="頁面分類">
   <a href="#skills" data-spy="intro">課程介紹</a>
   <a href="#teachers" data-spy="teachers">挑選教師</a>
-  <a href="#teachers" id="cat-companion" data-spy="companions">陪玩服務</a>
+  <a href="#companions" data-spy="companions">陪玩服務</a>
   <a href="#how" data-spy="how">上課流程</a>
   <a href="#faq" data-spy="faq">常見問題</a>
 </div>
@@ -312,10 +312,6 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
     <h2 id="t-title">挑選教師</h2>
     <p class="desc" id="t-desc">依角色、課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。</p>
   </div>
-  <div class="seg light" role="group" aria-label="服務切換" style="margin-bottom:18px">
-    <button type="button" id="svc-teaching" aria-pressed="true">教學課程</button>
-    <button type="button" id="svc-companion" aria-pressed="false">陪玩服務</button>
-  </div>
   <div class="demo-banner" id="demo-banner" style="display:none">目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。</div>
   <div class="tools">
     <div class="search">
@@ -328,7 +324,6 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
     </div>
     <select class="sort" id="sort" aria-label="排序">
       <option value="rating">評分最高</option>
-      <option value="lessons" id="sort-lessons-opt" style="display:none">接單數最多</option>
       <option value="price-asc">價格低到高</option>
       <option value="price-desc">價格高到低</option>
     </select>
@@ -344,9 +339,40 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
   <div class="grid" id="grid"><div class="loading">教師資料載入中…</div></div>
 </div></section>
 
+<section class="companions-sec" id="companions"><div class="wrap">
+  <div class="head">
+    <p class="cat-tag en">03 · 陪玩服務</p>
+    <p class="eyebrow en" id="c-eyebrow">COMPANION PLAY</p>
+    <h2 id="c-title">陪玩服務</h2>
+    <p class="desc" id="c-desc">想輕鬆打、想上分、想有人陪聊？挑一位陪玩師，選好模式與時數，馬上開打。</p>
+  </div>
+  <div class="demo-banner" id="c-demo-banner" style="display:none">目前陪玩師為示範資料，正式名單與照片更新中；價格與時段以陪玩師頁面為準。</div>
+  <div class="tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="search" id="cq" placeholder="搜尋陪玩師、特務或標籤…" aria-label="搜尋陪玩師">
+    </div>
+    <select class="sort" id="csort" aria-label="陪玩師排序">
+      <option value="rating">評分最高</option>
+      <option value="orders">接單數最多</option>
+      <option value="price-asc">價格低到高</option>
+      <option value="price-desc">價格高到低</option>
+    </select>
+  </div>
+  <div class="chips" id="c-role-chips" role="group" aria-label="依角色篩選陪玩師">
+    <button type="button" class="chip" data-role="" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-role="決鬥者" aria-pressed="false">決鬥者</button>
+    <button type="button" class="chip" data-role="先鋒" aria-pressed="false">先鋒</button>
+    <button type="button" class="chip" data-role="控場者" aria-pressed="false">控場者</button>
+    <button type="button" class="chip" data-role="守衛" aria-pressed="false">守衛</button>
+  </div>
+  <p class="result-count" id="c-result-count"></p>
+  <div class="grid" id="c-grid"><div class="loading">陪玩師資料載入中…</div></div>
+</div></section>
+
 <section class="steps-sec" id="how"><div class="wrap">
   <div class="head">
-    <p class="cat-tag en">03 · 上課流程</p>
+    <p class="cat-tag en">04 · 上課流程</p>
     <p class="eyebrow en">HOW IT WORKS</p>
     <h2>上課流程</h2>
     <p class="desc">三個步驟，從預約到上課都很簡單。</p>
@@ -356,7 +382,7 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
 
 <section class="faq-sec" id="faq"><div class="wrap">
   <div class="head">
-    <p class="cat-tag en">04 · 常見問題</p>
+    <p class="cat-tag en">05 · 常見問題</p>
     <p class="eyebrow en">FAQ</p>
     <h2>常見問題</h2>
     <p class="desc">第一次預約前，先看這裡。</p>
@@ -411,7 +437,7 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
 </div>
 <script>
 "use strict";
-var state = { teachers: [], companions: [], service: "teaching", course: "one_on_one", role: "", q: "", sort: "rating", relayUrl: "", current: null, currentKind: "teacher", selTime: "", site: null};
+var state = { teachers: [], companions: [], course: "one_on_one", tq: "", trole: "", tsort: "rating", cq: "", crole: "", csort: "rating", relayUrl: "", current: null, currentKind: "teacher", selTime: "", site: null};
 var WEEK = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
 var COURSE_LABEL = { one_on_one: "1 對 1 課程", vod: "VOD 檢討"};
 var PLAY_TYPE_LABELS = { ranked: "競技雙排", casual: "娛樂陪玩", practice: "新手陪練" };
@@ -467,8 +493,8 @@ html += '<span class="nameblock"><span class="nm">' + esc(t.name) + '</span><br>
 return html;
 }
 function render() {
-if (state.service === "companion") { renderCompanions(); return;}
 renderTeachers();
+renderCompanions();
 }
 function bindOpenButtons(grid, opener) {
 Array.prototype.forEach.call(grid.querySelectorAll("[data-open]"), function (el) {
@@ -482,17 +508,16 @@ function renderTeachers() {
 var grid = document.getElementById("grid");
 var list = state.teachers.filter(function (t) {
 if (t.courseTypes.indexOf(state.course) === -1) return false;
-if (state.role && t.role!== state.role) return false;
-if (state.q) {
+if (state.trole && t.role!== state.trole) return false;
+if (state.tq) {
 var hay = (t.name + " " + t.role + " " + t.rank + " " + t.agents.join(" ") + " " + t.topics.join(" ") + " " + t.headline).toLowerCase();
-if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+if (hay.indexOf(state.tq.toLowerCase()) === -1) return false;
 }
 return true;
 });
 list.sort(function (a, b) {
-if (state.sort === "price-asc") return priceOf(a, state.course) - priceOf(b, state.course);
-if (state.sort === "price-desc") return priceOf(b, state.course) - priceOf(a, state.course);
-if (state.sort === "lessons") return b.lessonsCount - a.lessonsCount;
+if (state.tsort === "price-asc") return priceOf(a, state.course) - priceOf(b, state.course);
+if (state.tsort === "price-desc") return priceOf(b, state.course) - priceOf(a, state.course);
 return b.rating - a.rating;
 });
 document.getElementById("result-count").textContent = "共 " + list.length + " 位教師 · 目前顯示「" + COURSE_LABEL[state.course] + "」價格";
@@ -515,22 +540,23 @@ return '<article class="tcard cut20">' +
 bindOpenButtons(grid, openTeacher);
 }
 function renderCompanions() {
-var grid = document.getElementById("grid");
+var grid = document.getElementById("c-grid");
+if (!grid) return;
 var list = state.companions.filter(function (t) {
-if (state.role && t.role!== state.role) return false;
-if (state.q) {
+if (state.crole && t.role!== state.crole) return false;
+if (state.cq) {
 var hay = (t.name + " " + t.role + " " + t.rank + " " + t.agents.join(" ") + " " + (t.tags || []).join(" ") + " " + t.headline).toLowerCase();
-if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+if (hay.indexOf(state.cq.toLowerCase()) === -1) return false;
 }
 return true;
 });
 list.sort(function (a, b) {
-if (state.sort === "price-asc") return a.pricePerHour - b.pricePerHour;
-if (state.sort === "price-desc") return b.pricePerHour - a.pricePerHour;
-if (state.sort === "lessons") return b.ordersCount - a.ordersCount;
+if (state.csort === "price-asc") return a.pricePerHour - b.pricePerHour;
+if (state.csort === "price-desc") return b.pricePerHour - a.pricePerHour;
+if (state.csort === "orders") return b.ordersCount - a.ordersCount;
 return b.rating - a.rating;
 });
-document.getElementById("result-count").textContent = "共 " + list.length + " 位陪玩師 · 價格以每小時計";
+document.getElementById("c-result-count").textContent = "共 " + list.length + " 位陪玩師 · 價格以每小時計";
 if (!list.length) { grid.innerHTML = '<div class="empty">找不到符合條件的陪玩師，換個篩選試試。</div>'; return;}
 grid.innerHTML = list.map(function (t) {
 var ns = nextSlot(t);
@@ -549,40 +575,15 @@ return '<article class="tcard cut20">' +
 }).join("");
 bindOpenButtons(grid, openCompanion);
 }
-function setService(service) {
-state.service = service;
-document.getElementById("svc-teaching").setAttribute("aria-pressed", service === "teaching"? "true": "false");
-document.getElementById("svc-companion").setAttribute("aria-pressed", service === "companion"? "true": "false");
-document.getElementById("course-seg").style.display = service === "companion"? "none": "";
-document.getElementById("t-cat").textContent = service === "companion"? "02 · 陪玩服務": "02 · 挑選教師";
-var lessonsOpt = document.getElementById("sort-lessons-opt");
-lessonsOpt.textContent = "接單數最多";
-lessonsOpt.style.display = service === "companion"? "": "none";
-if (service !== "companion" && state.sort === "lessons") { state.sort = "rating"; document.getElementById("sort").value = "rating"; }
-document.getElementById("q").placeholder = service === "companion"? "搜尋陪玩師、特務或標籤…": "搜尋教師、特務或專長…";
-var site = state.site || pickSite(null);
-if (service === "companion") {
-document.getElementById("t-eyebrow").textContent = site.companions.eyebrow;
-document.getElementById("t-title").textContent = site.companions.title;
-document.getElementById("t-desc").textContent = site.companions.subtitle;
-} else {
-document.getElementById("t-eyebrow").textContent = "COACHES";
-document.getElementById("t-title").textContent = "挑選教師";
-document.getElementById("t-desc").textContent = "依角色、課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。";
-}
-updateDemoBanner();
-render();
-}
 function updateDemoBanner() {
-var banner = document.getElementById("demo-banner");
 var site = state.site || pickSite(null);
-if (state.service === "companion") {
-var anyDemo = state.companions.some(function (t) { return t.isDemo;});
-banner.textContent = "目前陪玩師為示範資料，正式名單與照片更新中；價格與時段以陪玩師頁面為準。";
-banner.style.display = anyDemo? "block": "none";
-} else {
+var banner = document.getElementById("demo-banner");
 banner.textContent = site.demoBanner;
 banner.style.display = state.teachers.some(function (t) { return t.isDemo;})? "block": "none";
+var cbanner = document.getElementById("c-demo-banner");
+if (cbanner) {
+cbanner.textContent = "目前陪玩師為示範資料，正式名單與照片更新中；價格與時段以陪玩師頁面為準。";
+cbanner.style.display = state.companions.some(function (t) { return t.isDemo;})? "block": "none";
 }
 }
 function setCourse(course) {
@@ -836,10 +837,6 @@ showMsg(true, "已複製預約訊息。");
 });
 document.getElementById("f-course").addEventListener("change", syncForm);
 document.getElementById("f-hours").addEventListener("change", syncForm);
-document.getElementById("svc-teaching").addEventListener("click", function () { setService("teaching");});
-document.getElementById("svc-companion").addEventListener("click", function () { setService("companion");});
-document.getElementById("nav-companion").addEventListener("click", function () { setService("companion");});
-document.getElementById("cat-companion").addEventListener("click", function () { setService("companion");});
 document.getElementById("f-date").addEventListener("change", function () { if (state.current) { fillTimes(state.current); syncForm();}});
 function closeModal() {
 document.getElementById("backdrop").className = "backdrop";
@@ -856,14 +853,24 @@ document.getElementById("tg-one").addEventListener("click", function () { setCou
 document.getElementById("tg-vod").addEventListener("click", function () { setCourse("vod");});
 document.getElementById("hero-one").addEventListener("click", function () { setCourse("one_on_one");});
 document.getElementById("hero-vod").addEventListener("click", function () { setCourse("vod");});
-document.getElementById("q").addEventListener("input", function () { state.q = this.value; render();});
-document.getElementById("sort").addEventListener("change", function () { state.sort = this.value; render();});
-Array.prototype.forEach.call(document.querySelectorAll("#role-chips.chip"), function (chip) {
+document.getElementById("q").addEventListener("input", function () { state.tq = this.value; renderTeachers();});
+document.getElementById("sort").addEventListener("change", function () { state.tsort = this.value; renderTeachers();});
+Array.prototype.forEach.call(document.querySelectorAll("#role-chips .chip"), function (chip) {
 chip.addEventListener("click", function () {
-Array.prototype.forEach.call(document.querySelectorAll("#role-chips.chip"), function (c) { c.setAttribute("aria-pressed", "false");});
+Array.prototype.forEach.call(document.querySelectorAll("#role-chips .chip"), function (c) { c.setAttribute("aria-pressed", "false");});
 chip.setAttribute("aria-pressed", "true");
-state.role = chip.getAttribute("data-role");
-render();
+state.trole = chip.getAttribute("data-role");
+renderTeachers();
+});
+});
+document.getElementById("cq").addEventListener("input", function () { state.cq = this.value; renderCompanions();});
+document.getElementById("csort").addEventListener("change", function () { state.csort = this.value; renderCompanions();});
+Array.prototype.forEach.call(document.querySelectorAll("#c-role-chips .chip"), function (chip) {
+chip.addEventListener("click", function () {
+Array.prototype.forEach.call(document.querySelectorAll("#c-role-chips .chip"), function (c) { c.setAttribute("aria-pressed", "false");});
+chip.setAttribute("aria-pressed", "true");
+state.crole = chip.getAttribute("data-role");
+renderCompanions();
 });
 });
 
@@ -913,11 +920,9 @@ img.src = src;
 }
 function renderSite(site) {
 state.site = site;
-if (state.service === "companion") {
-document.getElementById("t-eyebrow").textContent = site.companions.eyebrow;
-document.getElementById("t-title").textContent = site.companions.title;
-document.getElementById("t-desc").textContent = site.companions.subtitle;
-}
+document.getElementById("c-eyebrow").textContent = site.companions.eyebrow;
+document.getElementById("c-title").textContent = site.companions.title;
+document.getElementById("c-desc").textContent = site.companions.subtitle;
 updateDemoBanner();
 document.getElementById("hero-eyebrow").textContent = site.heroEyebrow;
 document.getElementById("hero-title").innerHTML = sanitizeTitle(site.heroTitle);
@@ -986,15 +991,16 @@ document.getElementById("stat-companions-lbl").textContent = "位陪玩師（示
 }
 if (state.companions.length) {
 var minComp = Math.min.apply(null, state.companions.map(function (t) { return t.pricePerHour;}));
-document.getElementById("hero-companion-note").textContent = "不想上課也沒關係：另有陪玩服務，" + state.companions.length + " 位陪玩師提供競技雙排、娛樂陪玩與語音陪聊，NT$" + minComp + " / 小時起。";
+document.getElementById("hero-companion-note").innerHTML = "不想上課也沒關係：另有陪玩服務，" + state.companions.length + " 位陪玩師提供競技雙排、娛樂陪玩與語音陪聊，NT$" + minComp + " / 小時起。 <a href=\"#companions\" style=\"color:#ff8a94;font-weight:800;text-decoration:underline\">查看陪玩師 →</a>";
 }
 updateDemoBanner();
-if (state.service === "companion") render();
+renderCompanions();
 }).catch(function () { /* 陪玩資料載入失敗時保留教學服務 */});
 }
 load();
 </script>
 <style>
+.companions-sec{background:var(--surface2);border-top:1px solid var(--line)}
 /* ===== 分類導覽 ===== */
 .cat-tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.14em;padding:4px 12px;margin-bottom:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
 .nav-links a{position:relative;transition:color .25s}
@@ -1143,10 +1149,12 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
   }, { threshold: .12 }) : null;
   if (io && !reduced) {
     watchReveal(document);
-    var grid = document.getElementById("grid");
-    if (grid && "MutationObserver" in window) {
-      new MutationObserver(function () { watchReveal(grid); }).observe(grid, { childList: true });
-    }
+    ["grid", "c-grid"].forEach(function (gid) {
+      var g = document.getElementById(gid);
+      if (g && "MutationObserver" in window) {
+        new MutationObserver(function () { watchReveal(g); }).observe(g, { childList: true });
+      }
+    });
   }
 
   /* 卡片 3D 傾斜 */
@@ -1312,7 +1320,7 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
 
   /* 分類捲動偵測（scrollspy） */
   if ("IntersectionObserver" in window) {
-    var spyMap = { skills: "intro", courses: "intro", teachers: null, how: "how", faq: "faq" };
+    var spyMap = { skills: "intro", courses: "intro", teachers: "teachers", companions: "companions", how: "how", faq: "faq" };
     var spyLinks = document.querySelectorAll("[data-spy]");
     function setSpy(key) {
       spyLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-spy") === key); });
@@ -1320,20 +1328,12 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
     var spyIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        var id = en.target.id;
-        if (id === "teachers") {
-          var svc = document.getElementById("svc-companion");
-          setSpy(svc && svc.getAttribute("aria-pressed") === "true" ? "companions" : "teachers");
-        } else if (spyMap[id]) setSpy(spyMap[id]);
+        if (spyMap[en.target.id]) setSpy(spyMap[en.target.id]);
       });
     }, { rootMargin: "-30% 0px -55% 0px" });
-    ["skills", "courses", "teachers", "how", "faq"].forEach(function (id) {
+    ["skills", "courses", "teachers", "companions", "how", "faq"].forEach(function (id) {
       var s = document.getElementById(id);
       if (s) spyIO.observe(s);
-    });
-    ["svc-teaching", "svc-companion"].forEach(function (id) {
-      var b = document.getElementById(id);
-      if (b) b.addEventListener("click", function () { setSpy(id === "svc-companion" ? "companions" : "teachers"); });
     });
   }
 
