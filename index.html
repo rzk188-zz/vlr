@@ -145,8 +145,8 @@ form .submit{width:100%;margin-top:18px}
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>特戰英豪教學<br><span>1 對 1 教練</span>陪你上分</h1>
-  <p>不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。</p>
+  <h1 id="hero-title">特戰英豪教學<br><span>1 對 1 教練</span>陪你上分</h1>
+  <p id="hero-subtitle">不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。</p>
   <a class="btn" href="#teachers">挑選教練</a>
   <a class="btn ghost" href="#courses">看上課方式</a>
   <div class="stats">
@@ -159,7 +159,7 @@ form .submit{width:100%;margin-top:18px}
 <section id="skills"><div class="wrap">
   <h2><span class="bar"></span>會練到的六件事</h2>
   <p class="sub">不論你卡在哪個牌位，這六件事決定了你能不能往上爬。</p>
-  <div class="skills">
+  <div class="skills" id="skills-list">
     <div class="skill"><div class="no">01</div><h3>槍法訓練</h3><p>急停、預瞄、爆頭線與滑鼠控制，把對槍從碰運氣變成穩定輸出。</p></div>
     <div class="skill"><div class="no">02</div><h3>進點時機</h3><p>什麼時候該衝、什麼時候該等道具，進點不再第一個倒下。</p></div>
     <div class="skill"><div class="no">03</div><h3>技能道具</h3><p>閃、煙、箭與陷阱的點位和時機，讓技能真正幫到隊友。</p></div>
@@ -174,9 +174,9 @@ form .submit{width:100%;margin-top:18px}
   <p class="sub">點選一種，下方教師價格會跟著切換。</p>
   <div class="ctypes">
     <button type="button" class="ctype" id="ctype-one" data-course="one_on_one">
-      <span class="tag">即時互動</span>
-      <h3>1 對 1 課程</h3>
-      <ul>
+      <span class="tag" id="tag-one">即時互動</span>
+      <h3 id="title-one">1 對 1 課程</h3>
+      <ul id="points-one">
         <li>與教練語音連線即時上課</li>
         <li>靶場、死鬥與自訂對局實作糾正</li>
         <li>課後附本週練習菜單</li>
@@ -185,9 +185,9 @@ form .submit{width:100%;margin-top:18px}
       <div class="from">起價 <b id="from-one">–</b> / 小時</div>
     </button>
     <button type="button" class="ctype" id="ctype-vod" data-course="vod">
-      <span class="tag">彈性時間</span>
-      <h3>VOD 檢討</h3>
-      <ul>
+      <span class="tag" id="tag-vod">彈性時間</span>
+      <h3 id="title-vod">VOD 檢討</h3>
+      <ul id="points-vod">
         <li>上傳你的對戰錄影連結</li>
         <li>教練逐回合拆解決策與失誤</li>
         <li>標好時間軸，重點一次講清楚</li>
@@ -227,7 +227,7 @@ form .submit{width:100%;margin-top:18px}
 <section id="how"><div class="wrap">
   <h2><span class="bar"></span>上課方式</h2>
   <p class="sub">四個步驟，從預約到上課都很簡單。</p>
-  <div class="steps">
+  <div class="steps" id="steps-list">
     <div class="step"><div class="no">1</div><h3>挑選教練</h3><p>依角色、專長與價格找到適合你的教練，看完整介紹與教學風格。</p></div>
     <div class="step"><div class="no">2</div><h3>線上預約</h3><p>選課型、日期與時段，填暱稱和聯絡方式送出預約。</p></div>
     <div class="step"><div class="no">3</div><h3>教練聯繫</h3><p>教練收到通知後會透過你留的聯絡方式確認上課細節。</p></div>
@@ -238,14 +238,16 @@ form .submit{width:100%;margin-top:18px}
 <section id="faq"><div class="wrap">
   <h2><span class="bar"></span>常見問題</h2>
   <p class="sub">第一次預約前，先看這裡。</p>
+  <div id="faq-list">
   <div class="faq"><button type="button">1 對 1 和 VOD 檢討差在哪？</button><div class="a">1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。</div></div>
   <div class="faq"><button type="button">新手可以上課嗎？</button><div class="a">可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。</div></div>
   <div class="faq"><button type="button">預約後多久會收到回覆？</button><div class="a">預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。</div></div>
   <div class="faq"><button type="button">VOD 檢討的錄影要怎麼準備？</button><div class="a">把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。</div></div>
   <div class="faq"><button type="button">可以改期或取消嗎？</button><div class="a">需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。</div></div>
+  </div>
 </div></section>
 
-<footer><div class="wrap">特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。</div></footer>
+<footer><div class="wrap" id="footer-note">特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。</div></footer>
 
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
   <div class="modal">
@@ -512,10 +514,67 @@ state.role = chip.getAttribute("data-role");
 render();
 });
 });
-Array.prototype.forEach.call(document.querySelectorAll(".faq > button"), function (btn) {
-btn.addEventListener("click", function () { btn.parentNode.classList.toggle("open");});
+document.getElementById("faq-list").addEventListener("click", function (ev) {
+var btn = ev.target.closest(".faq > button");
+if (btn) btn.parentNode.classList.toggle("open");
 });
+
+var DEFAULT_SITE = {"courses": {"oneOnOne": {"desc": "即時互動", "points": ["與教練語音連線即時上課", "靶場、死鬥與自訂對局實作糾正", "課後附本週練習菜單", "適合想改習慣、練槍法與道具"], "title": "1 對 1 課程"}, "vod": {"desc": "彈性時間", "points": ["上傳你的對戰錄影連結", "教練逐回合拆解決策與失誤", "標好時間軸，重點一次講清楚", "適合槍法到瓶頸、想靠決策上分"], "title": "VOD 檢討"}}, "demoBanner": "目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。", "faqs": [{"a": "1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。", "q": "1 對 1 和 VOD 檢討差在哪？"}, {"a": "可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。", "q": "新手可以上課嗎？"}, {"a": "預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。", "q": "預約後多久會收到回覆？"}, {"a": "把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。", "q": "VOD 檢討的錄影要怎麼準備？"}, {"a": "需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。", "q": "可以改期或取消嗎？"}], "footerNote": "特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。", "heroSubtitle": "不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。", "heroTitle": "特戰英豪教學<br><span>1 對 1 教練</span>陪你上分", "skills": [{"desc": "急停、預瞄、爆頭線與滑鼠控制，把對槍從碰運氣變成穩定輸出。", "title": "槍法訓練"}, {"desc": "什麼時候該衝、什麼時候該等道具，進點不再第一個倒下。", "title": "進點時機"}, {"desc": "閃、煙、箭與陷阱的點位和時機，讓技能真正幫到隊友。", "title": "技能道具"}, {"desc": "經濟管理、買槍時機與回合節奏，用腦袋贏下槍法贏不了的回合。", "title": "戰術決策"}, {"desc": "1 對多時怎麼用時間、聲音和站位換勝率，殘局不再慌。", "title": "殘局處理"}, {"desc": "每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。", "title": "地圖理解"}], "steps": [{"desc": "依角色、專長與價格找到適合你的教練，看完整介紹與教學風格。", "title": "挑選教練"}, {"desc": "選課型、日期與時段，填暱稱和聯絡方式送出預約。", "title": "線上預約"}, {"desc": "教練收到通知後會透過你留的聯絡方式確認上課細節。", "title": "教練聯繫"}, {"desc": "1 對 1 準時上線；VOD 檢討請先準備好對戰錄影連結。", "title": "準時上課"}]};
+function sanitizeTitle(html) {
+var out = esc(html);
+out = out.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+out = out.replace(/&lt;span&gt;/gi, "<span>").replace(/&lt;\/span&gt;/gi, "</span>");
+return out.replace(/\n/g, "<br>");
+}
+function pickSite(data) {
+var d = DEFAULT_SITE, out = JSON.parse(JSON.stringify(d));
+if (!data || typeof data !== "object") return out;
+["heroTitle", "heroSubtitle", "demoBanner", "footerNote"].forEach(function (k) {
+if (typeof data[k] === "string" && data[k]) out[k] = data[k];
+});
+if (Array.isArray(data.skills) && data.skills.length) out.skills = data.skills;
+if (Array.isArray(data.steps) && data.steps.length) out.steps = data.steps;
+if (Array.isArray(data.faqs) && data.faqs.length) out.faqs = data.faqs;
+if (data.courses) {
+["oneOnOne", "vod"].forEach(function (k) {
+var c = data.courses[k];
+if (c && typeof c === "object") {
+if (typeof c.title === "string" && c.title) out.courses[k].title = c.title;
+if (typeof c.desc === "string") out.courses[k].desc = c.desc;
+if (Array.isArray(c.points) && c.points.length) out.courses[k].points = c.points;
+}
+});
+}
+return out;
+}
+function renderSite(site) {
+document.getElementById("hero-title").innerHTML = sanitizeTitle(site.heroTitle);
+document.getElementById("hero-subtitle").textContent = site.heroSubtitle;
+document.getElementById("demo-banner").textContent = site.demoBanner;
+document.getElementById("footer-note").textContent = site.footerNote;
+document.getElementById("skills-list").innerHTML = site.skills.map(function (sk, i) {
+var no = String(i + 1).padStart(2, "0");
+return '<div class="skill"><div class="no">' + no + "</div><h3>" + esc(sk.title) + "</h3><p>" + esc(sk.desc) + "</p></div>";
+}).join("");
+document.getElementById("tag-one").textContent = site.courses.oneOnOne.desc;
+document.getElementById("title-one").textContent = site.courses.oneOnOne.title;
+document.getElementById("points-one").innerHTML = site.courses.oneOnOne.points.map(function (x) { return "<li>" + esc(x) + "</li>";}).join("");
+document.getElementById("tag-vod").textContent = site.courses.vod.desc;
+document.getElementById("title-vod").textContent = site.courses.vod.title;
+document.getElementById("points-vod").innerHTML = site.courses.vod.points.map(function (x) { return "<li>" + esc(x) + "</li>";}).join("");
+document.getElementById("steps-list").innerHTML = site.steps.map(function (st, i) {
+return '<div class="step"><div class="no">' + (i + 1) + "</div><h3>" + esc(st.title) + "</h3><p>" + esc(st.desc) + "</p></div>";
+}).join("");
+document.getElementById("faq-list").innerHTML = site.faqs.map(function (f) {
+return '<div class="faq"><button type="button">' + esc(f.q) + '</button><div class="a">' + esc(f.a) + "</div></div>";
+}).join("");
+}
 function load() {
+renderSite(pickSite(null));
+fetch("site.json?v=" + Date.now()).then(function (r) {
+if (!r.ok) throw new Error("site load failed");
+return r.json();
+}).then(function (data) { renderSite(pickSite(data));}).catch(function () { /* keep built-in defaults */});
 fetch("config.json?v=" + Date.now()).then(function (r) { return r.json();}).then(function (c) {
 state.relayUrl = (c && c.relayUrl) || "";
 }).catch(function () { state.relayUrl = "";});

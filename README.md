@@ -12,7 +12,7 @@
 ## 教師資料同步（teachers.json）
 
 - 頁面每次開啟都會以 `teachers.json?v=<時間戳>` 重新抓取資料（避開快取），所以只要更新 repo 裡的 `teachers.json`，訪客重新整理就看到新資料，不需要重新發布整個頁面。
-- 正式教師資料以 Muse 的「特戰英豪教學」空間為準：同步流程會讀取空間的教師清單，轉成 `teachers.json` 格式（欄位：`id, name, rank, role, agents, topics, rating, reviewCount, lessonsCount, experienceYears, pricePerHour, vodPricePerHour, courseTypes, weekdays, times, headline, intro, teachingStyle, accent, photo, isDemo`）後推回 repo。
+- 教師資料可直接用後臺編輯器（`admin.html`）修改並發布，欄位為：`id, name, rank, role, agents, topics, rating, reviewCount, lessonsCount, experienceYears, pricePerHour, vodPricePerHour, courseTypes, weekdays, times, headline, intro, teachingStyle, accent, photo, isDemo`。網站文字在 `site.json`，同樣可用後臺編輯。
 - `weekdays` 用 0–6 表示週日到週六；`vodPricePerHour` 為 `null` 時，VOD 價格自動沿用 `pricePerHour`。
 - `photo` 可放圖片網址；為 `null` 時卡片顯示代表色＋名字首字佔位圖。照片若放在 repo 的 `assets/`，`photo` 填相對路徑（例如 `assets/teacher-mira.jpg`）即可。
 
@@ -30,9 +30,35 @@
 3. 「部署 → 新增部署作業 → 網路應用程式」：執行身分選「我」、存取權選「所有人」，複製部署後的網址（`https://script.google.com/macros/s/.../exec`）。
 4. 把網址填入 `config.json` 的 `relayUrl` 並推回 repo，預約通知即生效。
 
+## 後臺編輯器（admin.html）
+
+不用改程式碼就能更新網站內容：開 `https://<你的帳號>.github.io/<repo 名稱>/admin.html`（本站為 <https://rzk188-zz.github.io/vlr/admin.html>），連接 GitHub 後即可編輯，按「發布到網站」直接提交到 repo，GitHub Pages 約 1 分鐘後更新。
+
+### 第一次使用：建立 Token
+
+1. 開 [GitHub 建立 Token 頁面](https://github.com/settings/personal-access-tokens/new)（Fine-grained personal access token）。
+2. Repository access 選 **Only select repositories**，勾選 `rzk188-zz/vlr`。
+3. Permissions → Repository permissions → **Contents** 設為 **Read and write**。
+4. 按 Generate token，把 Token 貼到後臺編輯器的連接欄位。
+
+### 可以編輯什麼
+
+- **教師**：新增、複製、刪除、排序；姓名、牌位、角色、主玩特務、專長、評分、價格（1 對 1／VOD）、課型、開課星期與時段、介紹、教學風格、代表色、示範標示；照片可直接上傳（自動縮小至寬 900px，存到 repo 的 `assets/`）。
+- **網站文字**（`site.json`）：主標題、副標題、示範提示橫幅、頁尾、「會練到的六件事」、兩種上課方式、上課步驟、常見問題。
+- **預約設定**（`config.json`）：Discord 預約轉發網址（`relayUrl`）。
+
+### 安全注意事項
+
+- Token 只存在你這台裝置瀏覽器的 localStorage，只會送到 `api.github.com`，不會傳到其他地方，也不會出現在網站檔案裡。
+- Token 權限請只給 `rzk188-zz/vlr` 這一個 repo 的 Contents 讀寫；不要用權限過大的 Token。
+- 請勿在公用電腦使用後臺；用完請按「登出」，並可到 GitHub 的 Token 設定刪除該 Token。
+- 後臺網址本身是公開的，但沒有 Token 無法讀寫任何資料；所有變更都以 Git commit 形式留在 repo 歷史裡，可追溯與還原。
+
 ## 檔案
 
 - `index.html` — 頁面本體（繁體中文、深藍＋特戰紅、手機響應式）
+- `admin.html` — 後臺編輯器（連接 GitHub 後編輯並直接發布）
 - `teachers.json` — 教師資料（執行時載入）
+- `site.json` — 網站文字（主標題、六件事、課型、步驟、常見問題、頁尾；載入失敗時頁面使用內建預設文字）
 - `config.json` — 預約轉發設定（`relayUrl`）
-- `assets/` — 教師照片（選用）
+- `assets/` — 教師照片（後臺上傳的照片存放在這裡）
