@@ -1,1 +1,270 @@
-{"teachers":[{"accent":"#FF4655","agents":["Jett","Reyna","Neon"],"courseTypes":["one_on_one","vod"],"experienceYears":4,"headline":"輻能戰魂決鬥者，專治進點就倒","id":1,"intro":"打了四個賽季的輻能戰魂，主玩決鬥者。最常見的學員問題是「槍法不差但進點就被秒」，我的課會直接看你的對戰錄影，拆你的進點路線、預瞄點和開槍節奏，一堂課只修一個最痛的問題，修完馬上進靶場驗證。","isDemo":true,"lessonsCount":486,"name":"阿凱 Kai","photo":null,"pricePerHour":800,"rank":"輻能戰魂","rating":4.9,"reviewCount":132,"role":"決鬥者","teachingStyle":"直接、講重點，不繞圈子。每堂課結束會給你一份本週練習菜單（靶場＋死鬥的具體組數），下次上課先驗收。","times":["19:00","20:00","21:00","22:00"],"topics":["槍法訓練","進點時機","殘局處理"],"vodPricePerHour":null,"weekdays":[1,3,5,6]},{"accent":"#2DD4BF","agents":["Sova","Skye","KAY/O"],"courseTypes":["one_on_one","vod"],"experienceYears":3,"headline":"先鋒資訊流，讓隊友永遠知道敵人在哪","id":2,"intro":"專精先鋒位，箭和閃不是丟出去就好，丟的時機和隊友進點的節奏要對齊。課程會帶你把每張地圖的開局道具、反清路線練成肌肉記憶，學完你會發現隊友開始主動跟你的道具走。","isDemo":true,"lessonsCount":312,"name":"小葵葵","photo":null,"pricePerHour":650,"rank":"超凡入聖 3","rating":5.0,"reviewCount":98,"role":"先鋒","teachingStyle":"耐心拆解型，會用自訂對局陪你一格一格練道具點位，並整理成你的專屬道具筆記。","times":["14:00","15:00","16:00","19:00","20:00"],"topics":["技能道具","資訊蒐集","地圖理解"],"vodPricePerHour":null,"weekdays":[2,4,6,0]},{"accent":"#9B6DFF","agents":["Omen","Viper","Brimstone"],"courseTypes":["one_on_one","vod"],"experienceYears":5,"headline":"前戰隊分析師，教你用腦袋贏回合","id":3,"intro":"做過業餘戰隊的戰術分析，擅長把職業賽的思路翻譯成路人局用得上的版本：什麼時候該買、什麼時候該存、煙要封哪個口、殘局怎麼用時間換勝率。適合槍法到瓶頸、想靠決策上分的人。","isDemo":true,"lessonsCount":274,"name":"老陳 Coach Chen","photo":null,"pricePerHour":600,"rank":"神話 2","rating":4.8,"reviewCount":76,"role":"控場者","teachingStyle":"復盤為主，課前請先傳一場你的對戰錄影，我會標好時間軸，上課逐回合討論你的決策。","times":["20:00","21:00","22:00","23:00"],"topics":["戰術指揮","煙霧時機","經濟管理"],"vodPricePerHour":null,"weekdays":[1,2,3,4,5]},{"accent":"#E8B33D","agents":["Sage","Killjoy","Cypher"],"courseTypes":["one_on_one","vod"],"experienceYears":3,"headline":"守衛專家＋新手友善，從零開始也不怕","id":4,"intro":"很多新手不是槍法差，是不知道自己該站在哪、什麼時候該退。我會從最基礎的站位、聽聲辨位、技能留招開始教，節奏放慢、術語講白話，零基礎或剛入坑都歡迎。","isDemo":true,"lessonsCount":358,"name":"米拉 Mira","photo":"https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/teacher-mira.jpg","pricePerHour":500,"rank":"超凡入聖 1","rating":5.0,"reviewCount":141,"role":"守衛","teachingStyle":"溫和鼓勵型，先陪你打一場一般模式觀察習慣，再針對最影響勝率的兩三個習慣慢慢改。","times":["10:00","11:00","14:00","15:00","19:00"],"topics":["守點站位","道具佈置","新手入門"],"vodPricePerHour":null,"weekdays":[0,3,5,6]},{"accent":"#FF8A3D","agents":["Raze","Yoru","Iso"],"courseTypes":["one_on_one","vod"],"experienceYears":4,"headline":"身法與對槍，近距離不再手忙腳亂","id":5,"intro":"主修移動射擊與近距離交火：急停、反向身法、跳peek、爆破包位移。很多人輸在「站著跟人對槍」，我的課專門把你的移動變成武器，順便調整對槍時的心態和滑鼠控制。","isDemo":true,"lessonsCount":229,"name":"阿哲","photo":null,"pricePerHour":700,"rank":"神話 3","rating":4.9,"reviewCount":64,"role":"決鬥者","teachingStyle":"實作派，一半時間在靶場和死鬥即時糾正，課後附你的專屬熱身流程。","times":["19:00","20:00","21:00"],"topics":["槍法訓練","身法移動","對槍心態"],"vodPricePerHour":null,"weekdays":[2,4,6]},{"accent":"#4DA3FF","agents":["Astra","Harbor","Clove"],"courseTypes":["one_on_one","vod"],"experienceYears":2,"headline":"鑽石衝分陪跑，復盤找漏分點","id":6,"intro":"我不是最高牌位，但我最懂卡在銀金白金的痛——因為我就是一步一步爬上來的。課程以陪跑和復盤為主，幫你找出每場都在重複犯的那個錯誤，把它修掉，牌位自然往上走。價格親民，適合長期上課。","isDemo":true,"lessonsCount":167,"name":"安安","photo":null,"pricePerHour":450,"rank":"鑽石 3","rating":4.8,"reviewCount":52,"role":"控場者","teachingStyle":"陪跑型，可以雙排邊打邊講，也可以純復盤；每堂課後整理三個本週重點傳給你。","times":["18:00","19:00","20:00","21:00"],"topics":["新手入門","牌位衝分","復盤分析"],"vodPricePerHour":null,"weekdays":[1,3,4,0]}],"updatedAt":"2026-12-12"}
+{
+  "teachers": [
+    {
+      "accent": "#FF4655",
+      "agents": [
+        "Jett",
+        "Reyna",
+        "Neon"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 4,
+      "headline": "輻能戰魂決鬥者，專治進點就倒",
+      "id": 1,
+      "intro": "打了四個賽季的輻能戰魂，主玩決鬥者。最常見的學員問題是「槍法不差但進點就被秒」，我的課會直接看你的對戰錄影，拆你的進點路線、預瞄點和開槍節奏，一堂課只修一個最痛的問題，修完馬上進靶場驗證。",
+      "isDemo": true,
+      "lessonsCount": 486,
+      "name": "阿凱 Kai",
+      "photo": "assets/teacher-1-1797016786389.jpg",
+      "pricePerHour": 800,
+      "rank": "輻能戰魂",
+      "rating": 4.9,
+      "reviewCount": 132,
+      "role": "決鬥者",
+      "teachingStyle": "直接、講重點，不繞圈子。每堂課結束會給你一份本週練習菜單（靶場＋死鬥的具體組數），下次上課先驗收。",
+      "times": [
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00"
+      ],
+      "topics": [
+        "槍法訓練",
+        "進點時機",
+        "殘局處理"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "accent": "#2DD4BF",
+      "agents": [
+        "Sova",
+        "Skye",
+        "KAY/O"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 3,
+      "headline": "先鋒資訊流，讓隊友永遠知道敵人在哪",
+      "id": 2,
+      "intro": "專精先鋒位，箭和閃不是丟出去就好，丟的時機和隊友進點的節奏要對齊。課程會帶你把每張地圖的開局道具、反清路線練成肌肉記憶，學完你會發現隊友開始主動跟你的道具走。",
+      "isDemo": true,
+      "lessonsCount": 312,
+      "name": "小葵葵",
+      "photo": null,
+      "pricePerHour": 650,
+      "rank": "超凡入聖 3",
+      "rating": 5,
+      "reviewCount": 98,
+      "role": "先鋒",
+      "teachingStyle": "耐心拆解型，會用自訂對局陪你一格一格練道具點位，並整理成你的專屬道具筆記。",
+      "times": [
+        "14:00",
+        "15:00",
+        "16:00",
+        "19:00",
+        "20:00"
+      ],
+      "topics": [
+        "技能道具",
+        "資訊蒐集",
+        "地圖理解"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        2,
+        4,
+        6,
+        0
+      ]
+    },
+    {
+      "accent": "#9B6DFF",
+      "agents": [
+        "Omen",
+        "Viper",
+        "Brimstone"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 5,
+      "headline": "前戰隊分析師，教你用腦袋贏回合",
+      "id": 3,
+      "intro": "做過業餘戰隊的戰術分析，擅長把職業賽的思路翻譯成路人局用得上的版本：什麼時候該買、什麼時候該存、煙要封哪個口、殘局怎麼用時間換勝率。適合槍法到瓶頸、想靠決策上分的人。",
+      "isDemo": true,
+      "lessonsCount": 274,
+      "name": "老陳 Coach Chen",
+      "photo": null,
+      "pricePerHour": 600,
+      "rank": "神話 2",
+      "rating": 4.8,
+      "reviewCount": 76,
+      "role": "控場者",
+      "teachingStyle": "復盤為主，課前請先傳一場你的對戰錄影，我會標好時間軸，上課逐回合討論你的決策。",
+      "times": [
+        "20:00",
+        "21:00",
+        "22:00",
+        "23:00"
+      ],
+      "topics": [
+        "戰術指揮",
+        "煙霧時機",
+        "經濟管理"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "accent": "#E8B33D",
+      "agents": [
+        "Sage",
+        "Killjoy",
+        "Cypher"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 3,
+      "headline": "守衛專家＋新手友善，從零開始也不怕",
+      "id": 4,
+      "intro": "很多新手不是槍法差，是不知道自己該站在哪、什麼時候該退。我會從最基礎的站位、聽聲辨位、技能留招開始教，節奏放慢、術語講白話，零基礎或剛入坑都歡迎。",
+      "isDemo": true,
+      "lessonsCount": 358,
+      "name": "米拉 Mira",
+      "photo": "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/teacher-mira.jpg",
+      "pricePerHour": 500,
+      "rank": "超凡入聖 1",
+      "rating": 5,
+      "reviewCount": 141,
+      "role": "守衛",
+      "teachingStyle": "溫和鼓勵型，先陪你打一場一般模式觀察習慣，再針對最影響勝率的兩三個習慣慢慢改。",
+      "times": [
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00",
+        "19:00"
+      ],
+      "topics": [
+        "守點站位",
+        "道具佈置",
+        "新手入門"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        0,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "accent": "#FF8A3D",
+      "agents": [
+        "Raze",
+        "Yoru",
+        "Iso"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 4,
+      "headline": "身法與對槍，近距離不再手忙腳亂",
+      "id": 5,
+      "intro": "主修移動射擊與近距離交火：急停、反向身法、跳peek、爆破包位移。很多人輸在「站著跟人對槍」，我的課專門把你的移動變成武器，順便調整對槍時的心態和滑鼠控制。",
+      "isDemo": true,
+      "lessonsCount": 229,
+      "name": "阿哲",
+      "photo": null,
+      "pricePerHour": 700,
+      "rank": "神話 3",
+      "rating": 4.9,
+      "reviewCount": 64,
+      "role": "決鬥者",
+      "teachingStyle": "實作派，一半時間在靶場和死鬥即時糾正，課後附你的專屬熱身流程。",
+      "times": [
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "topics": [
+        "槍法訓練",
+        "身法移動",
+        "對槍心態"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "accent": "#4DA3FF",
+      "agents": [
+        "Astra",
+        "Harbor",
+        "Clove"
+      ],
+      "courseTypes": [
+        "one_on_one",
+        "vod"
+      ],
+      "experienceYears": 2,
+      "headline": "鑽石衝分陪跑，復盤找漏分點",
+      "id": 6,
+      "intro": "我不是最高牌位，但我最懂卡在銀金白金的痛——因為我就是一步一步爬上來的。課程以陪跑和復盤為主，幫你找出每場都在重複犯的那個錯誤，把它修掉，牌位自然往上走。價格親民，適合長期上課。",
+      "isDemo": true,
+      "lessonsCount": 167,
+      "name": "安安",
+      "photo": null,
+      "pricePerHour": 450,
+      "rank": "鑽石 3",
+      "rating": 4.8,
+      "reviewCount": 52,
+      "role": "控場者",
+      "teachingStyle": "陪跑型，可以雙排邊打邊講，也可以純復盤；每堂課後整理三個本週重點傳給你。",
+      "times": [
+        "18:00",
+        "19:00",
+        "20:00",
+        "21:00"
+      ],
+      "topics": [
+        "新手入門",
+        "牌位衝分",
+        "復盤分析"
+      ],
+      "vodPricePerHour": null,
+      "weekdays": [
+        1,
+        3,
+        4,
+        0
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-12"
+}
