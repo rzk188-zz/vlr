@@ -980,5 +980,194 @@ if (state.service === "companion") render();
 }
 load();
 </script>
+<style>
+/* ===== 特效層 ===== */
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:#3a4d5f;border:2px solid var(--navy)}
+::-webkit-scrollbar-thumb:hover{background:var(--red)}
+nav{transition:box-shadow .3s}
+nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
+/* hero 動態光暈與格線 */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40%;background:radial-gradient(420px 420px at var(--mx,85%) var(--my,80%),rgba(255,70,85,.32),transparent 70%);pointer-events:none;animation:fxPulse 7s ease-in-out infinite}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;mask-image:linear-gradient(to bottom,black 55%,transparent)}
+.hero .wrap{position:relative;z-index:1}
+@keyframes fxPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.hero-img{will-change:transform;transition:transform .25s ease-out}
+.hero h1 span{background:linear-gradient(100deg,var(--red) 20%,#ff8a94 45%,var(--red) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 3.2s linear infinite}
+@keyframes fxShine{to{background-position:-220% 0}}
+/* 跑馬燈 */
+.fx-marquee{background:var(--red);color:#fff;overflow:hidden;padding:9px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 10px 24px rgba(255,70,85,.25)}
+.fx-marquee .fx-track{display:flex;width:max-content;animation:fxScroll 26s linear infinite}
+.fx-marquee:hover .fx-track{animation-play-state:paused}
+.fx-marquee span{font-family:'Barlow Condensed','Noto Sans TC',sans-serif;font-weight:700;letter-spacing:.14em;font-size:1rem;padding:0 18px;white-space:nowrap}
+@keyframes fxScroll{to{transform:translateX(-50%)}}
+/* 捲動進場 */
+.fx-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.9,.3,1)}
+.fx-reveal.fx-in{opacity:1;transform:none}
+.head .eyebrow{position:relative;display:inline-block}
+.head .eyebrow::after{content:"";position:absolute;left:0;bottom:-5px;height:3px;width:0;background:var(--red);transition:width .7s .15s cubic-bezier(.22,.9,.3,1)}
+.head.fx-in .eyebrow::after{width:100%}
+/* 卡片 */
+.tcard,.course,.skill{transition:transform .35s cubic-bezier(.22,.9,.3,1),box-shadow .35s,border-color .35s}
+.tcard:hover,.course:hover{transform:translateY(-6px);border-color:var(--red)}
+.skill:hover{transform:translateY(-4px);border-color:#4a6175}
+.portrait img{transition:transform .6s cubic-bezier(.22,.9,.3,1)}
+.tcard:hover .portrait img{transform:scale(1.07)}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none;z-index:2}
+.tcard:hover .portrait::after{transform:translateX(120%)}
+.tcard{transform-style:preserve-3d;will-change:transform}
+.course .cimg img{transition:transform .6s cubic-bezier(.22,.9,.3,1)}
+.course:hover .cimg img{transform:scale(1.06)}
+/* 按鈕光澤 */
+.nav-cta,.pick,.btn-primary,.btn-book,.btn-send{position:relative;overflow:hidden}
+.nav-cta::after,.pick::after,.btn-primary::after,.btn-book::after,.btn-send::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-130%);transition:transform .55s ease;pointer-events:none}
+.nav-cta:hover::after,.pick:hover::after,.btn-primary:hover::after,.btn-book:hover::after,.btn-send:hover::after{transform:translateX(130%)}
+.nav-cta:active,.pick:active,.btn-primary:active,.btn-book:active,.btn-send:active,.chip:active{transform:scale(.97)}
+.chip{transition:transform .2s,background .2s,color .2s}
+.chip:hover{transform:translateY(-2px)}
+/* modal 進場 */
+.modal{animation:fxModalIn .35s cubic-bezier(.22,.9,.3,1)}
+@keyframes fxModalIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.backdrop{animation:fxFadeIn .25s ease}
+@keyframes fxFadeIn{from{opacity:0}to{opacity:1}}
+/* 回到頂部 */
+.fx-top{position:fixed;right:18px;bottom:18px;z-index:60;width:48px;height:48px;border:none;background:var(--red);color:#fff;font-size:1.15rem;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s;box-shadow:0 10px 24px rgba(255,70,85,.35)}
+.fx-top.fx-show{opacity:1;pointer-events:auto;transform:none}
+.fx-top:hover{background:var(--red-dark)}
+/* 深色區塊掃描光 */
+.skills-sec,.steps-sec{position:relative;overflow:hidden}
+.skills-sec::before,.steps-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,70,85,.06) 50%,transparent 58%);background-size:250% 100%;animation:fxScan 9s linear infinite;pointer-events:none}
+@keyframes fxScan{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){
+  .fx-reveal{opacity:1;transform:none;transition:none}
+  .fx-marquee .fx-track,.hero::before,.hero h1 span,.skills-sec::before,.steps-sec::before{animation:none}
+  .tcard,.course,.skill,.portrait img,.course .cimg img{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 跑馬燈 */
+  var hero = document.querySelector(".hero");
+  if (hero) {
+    var words = ["1 對 1 教學", "VOD 檢討", "競技雙排", "娛樂陪玩", "新手陪練", "語音陪聊", "VALORANT COACHING"];
+    var seg = words.map(function (w) { return "<span>" + w + " ✦</span>"; }).join("");
+    var marquee = document.createElement("div");
+    marquee.className = "fx-marquee";
+    marquee.setAttribute("aria-hidden", "true");
+    marquee.innerHTML = '<div class="fx-track">' + seg + seg + "</div>";
+    hero.after(marquee);
+  }
+
+  /* hero 光暈跟隨滑鼠 + 圖片視差 */
+  var heroImg = document.querySelector(".hero-img");
+  if (hero && !reduced) {
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      if (heroImg) {
+        var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+        heroImg.style.transform = "translate(" + (dx * -10) + "px," + (dy * -8) + "px)";
+      }
+    });
+    hero.addEventListener("pointerleave", function () { if (heroImg) heroImg.style.transform = ""; });
+  }
+
+  /* 捲動進場 */
+  function watchReveal(scope) {
+    var els = (scope || document).querySelectorAll(".head,.skill,.course,.tcard,.step,.faq-item,.demo-banner");
+    els.forEach(function (el, i) {
+      if (el.classList.contains("fx-reveal")) return;
+      el.classList.add("fx-reveal");
+      el.style.transitionDelay = Math.min(i % 6, 5) * 60 + "ms";
+      io.observe(el);
+    });
+  }
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add("fx-in"); io.unobserve(en.target); }
+    });
+  }, { threshold: .12 }) : null;
+  if (io && !reduced) {
+    watchReveal(document);
+    var grid = document.getElementById("grid");
+    if (grid && "MutationObserver" in window) {
+      new MutationObserver(function () { watchReveal(grid); }).observe(grid, { childList: true });
+    }
+  }
+
+  /* 卡片 3D 傾斜 */
+  if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var card = e.target.closest ? e.target.closest(".tcard") : null;
+      document.querySelectorAll(".tcard.fx-tilt").forEach(function (c) {
+        if (c !== card) { c.style.transform = ""; c.classList.remove("fx-tilt"); }
+      });
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+      card.classList.add("fx-tilt");
+      card.style.transform = "perspective(900px) rotateY(" + (dx * 5) + "deg) rotateX(" + (dy * -5) + "deg) translateY(-6px)";
+    });
+  }
+
+  /* 數字跳動 */
+  function countUp(el) {
+    var raw = el.textContent || "";
+    var m = raw.match(/([\d,]+)/);
+    if (!m) return;
+    var target = parseInt(m[1].replace(/,/g, ""), 10);
+    if (!isFinite(target) || target <= 0) return;
+    var prefix = raw.slice(0, m.index), suffix = raw.slice(m.index + m[1].length);
+    var start = null, dur = 900;
+    function frame(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString("en-US") + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduced && "MutationObserver" in window) {
+    ["stat-teachers", "stat-companions", "stat-price"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var done = false;
+      new MutationObserver(function () {
+        if (done) return;
+        if (/\d/.test(el.textContent || "")) { done = true; countUp(el); }
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+  }
+
+  /* 導覽列陰影 + 回到頂部 */
+  var nav = document.querySelector("nav");
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "fx-top";
+  topBtn.setAttribute("aria-label", "回到頂部");
+  topBtn.textContent = "↑";
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); });
+  document.body.appendChild(topBtn);
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      if (nav) nav.classList.toggle("fx-scrolled", y > 10);
+      topBtn.classList.toggle("fx-show", y > 600);
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
