@@ -145,10 +145,14 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
     <div class="panel" id="panel-site">
       <div class="card">
         <h2>首頁文字</h2>
+        <label for="s-heroEyebrow">主標題上方小字（英文 eyebrow）</label>
+        <input type="text" id="s-heroEyebrow">
         <label for="s-heroTitle">主標題（可用 &lt;br&gt; 換行、&lt;span&gt;文字&lt;/span&gt; 紅字強調）</label>
         <textarea id="s-heroTitle"></textarea>
         <label for="s-heroSubtitle">副標題</label>
         <textarea id="s-heroSubtitle"></textarea>
+        <label for="s-heroImage">首頁主圖網址（heroImage）</label>
+        <input type="url" id="s-heroImage">
         <label for="s-demoBanner">示範資料提示橫幅（有示範教師時顯示）</label>
         <input type="text" id="s-demoBanner">
         <label for="s-footerNote">頁尾文字</label>
@@ -164,11 +168,13 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
         <h3>1 對 1 課程</h3>
         <label for="c-one-title">標題</label><input type="text" id="c-one-title">
         <label for="c-one-desc">標籤文字</label><input type="text" id="c-one-desc">
+        <label for="c-one-img">卡片圖片網址（courseImages.oneOnOne）</label><input type="url" id="c-one-img">
         <label>特點清單</label><div id="points-one-editor"></div>
         <button type="button" class="btn ghost small" id="add-point-one">＋ 新增特點</button>
         <h3>VOD 檢討</h3>
         <label for="c-vod-title">標題</label><input type="text" id="c-vod-title">
         <label for="c-vod-desc">標籤文字</label><input type="text" id="c-vod-desc">
+        <label for="c-vod-img">卡片圖片網址（courseImages.vod）</label><input type="url" id="c-vod-img">
         <label>特點清單</label><div id="points-vod-editor"></div>
         <button type="button" class="btn ghost small" id="add-point-vod">＋ 新增特點</button>
       </div>
@@ -711,18 +717,29 @@ function renderList(name) {
   $(target).innerHTML = html;
 }
 function renderSiteEditor() {
+  var ci = (state.site.courseImages && typeof state.site.courseImages === "object") ? state.site.courseImages : {};
+  $("s-heroEyebrow").value = state.site.heroEyebrow || "";
   $("s-heroTitle").value = state.site.heroTitle || "";
   $("s-heroSubtitle").value = state.site.heroSubtitle || "";
+  $("s-heroImage").value = state.site.heroImage || "";
   $("s-demoBanner").value = state.site.demoBanner || "";
   $("s-footerNote").value = state.site.footerNote || "";
   $("c-one-title").value = state.site.courses.oneOnOne.title || "";
   $("c-one-desc").value = state.site.courses.oneOnOne.desc || "";
+  $("c-one-img").value = ci.oneOnOne || "";
   $("c-vod-title").value = state.site.courses.vod.title || "";
   $("c-vod-desc").value = state.site.courses.vod.desc || "";
+  $("c-vod-img").value = ci.vod || "";
   ["skills", "steps", "faqs", "pointsOne", "pointsVod"].forEach(renderList);
 }
-[["s-heroTitle", "heroTitle"], ["s-heroSubtitle", "heroSubtitle"], ["s-demoBanner", "demoBanner"], ["s-footerNote", "footerNote"]].forEach(function (pair) {
+[["s-heroEyebrow", "heroEyebrow"], ["s-heroTitle", "heroTitle"], ["s-heroSubtitle", "heroSubtitle"], ["s-heroImage", "heroImage"], ["s-demoBanner", "demoBanner"], ["s-footerNote", "footerNote"]].forEach(function (pair) {
   $(pair[0]).addEventListener("input", function () { state.site[pair[1]] = this.value; updateDirty(); });
+});
+[["c-one-img", "oneOnOne"], ["c-vod-img", "vod"]].forEach(function (pair) {
+  $(pair[0]).addEventListener("input", function () {
+    if (!state.site.courseImages || typeof state.site.courseImages !== "object") state.site.courseImages = { oneOnOne: "", vod: "" };
+    state.site.courseImages[pair[1]] = this.value; updateDirty();
+  });
 });
 [["c-one-title", "oneOnOne", "title"], ["c-one-desc", "oneOnOne", "desc"], ["c-vod-title", "vod", "title"], ["c-vod-desc", "vod", "desc"]].forEach(function (t) {
   $(t[0]).addEventListener("input", function () { state.site.courses[t[1]][t[2]] = this.value; updateDirty(); });

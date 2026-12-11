@@ -5,287 +5,387 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>特戰英豪教學｜1 對 1 教練與 VOD 檢討</title>
 <meta name="description" content="特戰英豪（Valorant）1 對 1 教練課程與 VOD 檢討：查看教師牌位、專長與價格，線上預約上課。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b1220; --bg2:#0f1923; --card:#141f30; --card2:#1a2940;
-  --text:#eef2f7; --muted:#9fb0c3; --red:#ff4655; --red-dark:#d93442;
-  --line:#24344d; --gold:#e8b33d; --radius:14px;
+  --bg:#ece8e1;--surface:#ffffff;--surface2:#f4f1ea;--ink:#0f1923;--muted:#5b6570;
+  --line:#d8d2c6;--navy:#0f1923;--navy2:#16222e;--red:#ff4655;--red-dark:#d92b3a;
+  --paper:#ece8e1;--gold:#c89b3c;--ok:#1d8a5f;--shadow:0 10px 30px rgba(15,25,35,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b141d;--surface:#16222e;--surface2:#1b2a38;--ink:#ece8e1;--muted:#a7b2bc;--line:#2a3a48;--shadow:0 10px 30px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.6}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans TC',system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;line-height:1.65}
+.en{font-family:'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.06em}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 section{padding:56px 0}
-h2{font-size:28px;letter-spacing:.5px;margin-bottom:8px}
-h2 .bar{display:inline-block;width:6px;height:24px;background:var(--red);margin-right:10px;vertical-align:-3px}
-.sub{color:var(--muted);margin-bottom:26px;font-size:15px}
+.cut7{clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+.cut10{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.cut12{clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+.cut20{clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.cut22{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.cut34{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
+/* section heads */
+.head{margin-bottom:28px}
+.eyebrow{font-size:.95rem;color:var(--red);letter-spacing:.22em;font-weight:700}
+.head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900;line-height:1.25}
+.head .desc{color:var(--muted);max-width:44em;margin-top:8px}
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto;white-space:nowrap}
-.logo{font-weight:800;font-size:18px}
-.logo span{color:var(--red)}
-nav a{color:var(--muted);font-size:14px}
-nav a:hover{color:var(--text)}
+nav{position:sticky;top:0;z-index:40;background:var(--navy);border-bottom:3px solid var(--red)}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:900;font-size:1.05rem;white-space:nowrap}
+.brand .logo{width:30px;height:30px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;flex:none}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-links a{padding:10px 14px;font-weight:700;font-size:.95rem;color:#cfd6dc;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff;font-weight:900;padding:10px 18px;min-height:42px;display:inline-flex;align-items:center;white-space:nowrap}
+.nav-cta:hover{background:var(--red-dark)}
 /* hero */
-.hero{background:linear-gradient(135deg,#0f1923 0%,#14263f 55%,#3a1220 100%);padding:72px 0 64px;border-bottom:3px solid var(--red)}
-.hero h1{font-size:44px;line-height:1.15;margin-bottom:14px}
+.hero{background:radial-gradient(560px 560px at 100% 100%,rgba(255,70,85,.28),transparent 70%),var(--navy);color:var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;padding-top:52px;padding-bottom:56px}
+.hero-eyebrow{color:var(--red);font-size:1rem;letter-spacing:.18em;font-weight:700}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.18;font-weight:900;margin:10px 0 14px}
 .hero h1 span{color:var(--red)}
-.hero p{color:#c7d3e2;font-size:17px;max-width:640px;margin-bottom:26px}
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:12px 26px;border-radius:8px;border:none;cursor:pointer;font-size:16px}
-.btn:hover{background:var(--red-dark)}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-left:10px}
-.hero .stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
-.hero .stats b{font-size:24px;display:block}
-.hero .stats small{color:var(--muted)}
+.hero .desc{font-size:1.06rem;color:#c3ccd3;max-width:32em;margin-bottom:24px}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid #33475a;padding:4px;gap:4px}
+.seg button{background:transparent;border:none;color:#cfd6dc;padding:10px 20px;min-height:44px;font-weight:900;cursor:pointer;font-size:1rem}
+.seg button[aria-pressed="true"]{background:var(--red);color:#fff}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.hero-stats .num{font-size:1.7rem;color:#fff;font-weight:700;line-height:1.1}
+.hero-stats .lbl{font-size:.85rem;color:#93a1ab}
+.hero-img{border:1px solid #2a3a48;background:var(--navy2);overflow:hidden}
+.hero-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
 /* skills */
+.skills-sec{background:var(--navy);border-top:1px solid #2a3a48;color:var(--paper)}
+.skills-sec .head .desc{color:#a7b2bc}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.skill .no{color:var(--red);font-weight:800;font-size:14px}
-.skill h3{font-size:18px;margin:6px 0}
-.skill p{color:var(--muted);font-size:14px}
-/* course types */
-.ctypes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ctype{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;text-align:left;color:var(--text);width:100%}
-.ctype.active{border-color:var(--red);background:var(--card2)}
-.ctype h3{font-size:20px;margin-bottom:8px}
-.ctype .tag{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px;margin-bottom:10px}
-.ctype ul{list-style:none;color:var(--muted);font-size:14px}
-.ctype ul li{padding:4px 0 4px 18px;position:relative}
-.ctype ul li::before{content:"▸";color:var(--red);position:absolute;left:0}
-.ctype .from{margin-top:14px;font-size:15px}
-.ctype .from b{color:var(--red);font-size:20px}
-/* teachers */
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.controls input[type=search],.controls select{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font-size:15px}
-.controls input[type=search]{flex:1;min-width:180px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:14px}
-.chip.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-.toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.toggle button{background:var(--card);color:var(--muted);border:none;padding:10px 16px;cursor:pointer;font-size:14px}
-.toggle button.active{background:var(--red);color:#fff;font-weight:700}
-.demo-banner{background:#2a2113;border:1px solid var(--gold);color:#f3d9a0;border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;color:var(--text);width:100%}
-.tcard:hover{transform:translateY(-3px);border-color:var(--red)}
-.portrait{aspect-ratio:4/5;background:var(--card2);position:relative;overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:top}
-.portrait .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:rgba(255,255,255,.9)}
-.rank-badge{position:absolute;top:10px;left:10px;background:rgba(11,18,32,.85);border:1px solid var(--gold);color:var(--gold);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
-.demo-badge{position:absolute;top:10px;right:10px;background:rgba(11,18,32,.85);border:1px solid var(--muted);color:var(--muted);font-size:12px;padding:3px 10px;border-radius:20px}
-.tbody{padding:16px}
-.tbody h3{font-size:18px}
-.headline{color:var(--muted);font-size:13px;margin:4px 0 10px;min-height:40px}
-.meta{font-size:13px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tags span{background:var(--bg2);border:1px solid var(--line);font-size:12px;padding:2px 9px;border-radius:14px;color:#c7d3e2}
-.tfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
-.price b{color:var(--red);font-size:20px}
-.price small{color:var(--muted)}
-.next{font-size:12px;color:var(--muted);text-align:right}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.skill{border:1px solid #2a3a48;background:var(--navy2);padding:20px}
+.skill .no{color:var(--red);font-size:1.3rem;font-weight:700}
+.skill h3{font-size:1.12rem;font-weight:900;margin:4px 0 6px}
+.skill p{font-size:.94rem;color:#a7b2bc}
+/* courses */
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.course{background:var(--surface);border:1px solid var(--line);filter:drop-shadow(var(--shadow));display:flex;flex-direction:column;text-align:left;color:var(--ink);cursor:pointer;padding:0;width:100%}
+.course[aria-pressed="true"]{outline:3px solid var(--red);outline-offset:-3px}
+.course .cimg{aspect-ratio:16/7;overflow:hidden;background:var(--surface2)}
+.course .cimg img{width:100%;height:100%;object-fit:cover}
+.course .cbody{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.course .clabel{color:var(--red);font-size:1.05rem;letter-spacing:.14em;font-weight:700}
+.course h3{font-size:1.45rem;font-weight:900;line-height:1.25}
+.course .tag{align-self:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+.course ul{list-style:none}
+.course li{position:relative;padding-left:26px;margin:6px 0;color:var(--muted)}
+.course li::before{content:"";position:absolute;left:2px;top:.52em;width:9px;height:9px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+.course .cfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.course .cprice{font-size:2rem;font-weight:700;line-height:1}
+.course .cprice small{font-size:1rem;color:var(--muted);font-weight:500}
+.pick{background:var(--navy);color:var(--paper);font-weight:900;padding:12px 20px;min-height:46px;display:inline-flex;align-items:center}
+.course[aria-pressed="true"] .pick{background:var(--red);color:#fff}
+/* teachers tools */
+.demo-banner{background:var(--surface2);border-left:3px solid var(--red);padding:12px 16px;font-size:.94rem;margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;align-items:stretch}
+.search{position:relative;flex:1 1 220px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;opacity:.55;pointer-events:none}
+.search input{width:100%;min-height:48px;padding:12px 16px 12px 42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;font-size:1rem;font-family:inherit}
+.seg.light{background:var(--surface2);border:1px solid var(--line)}
+.seg.light button{color:var(--muted)}
+.seg.light button[aria-pressed="true"]{background:var(--red);color:#fff}
+.sort{min-height:48px;padding:10px 36px 10px 14px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;font-size:1rem;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 18px;min-height:42px;font-weight:800;border-radius:999px;cursor:pointer;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--paper)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--red);color:#fff}}
+.result-count{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+/* teacher cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:var(--surface);border:1px solid var(--line);filter:drop-shadow(var(--shadow));display:flex;flex-direction:column;overflow:hidden}
+.portrait{position:relative;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:18px;color:#fff;overflow:hidden;background:var(--navy2)}
+.portrait .phbg{position:absolute;inset:0}
+.portrait .ph-initial{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12rem;line-height:1;color:rgba(255,255,255,.22)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.portrait .overlay{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),linear-gradient(to top,rgba(10,16,22,.72),transparent 45%)}
+.badge-demo{position:absolute;top:12px;left:12px;z-index:2;background:rgba(15,25,35,.78);color:#ffd9dc;font-size:.78rem;font-weight:800;padding:4px 10px;letter-spacing:.08em}
+.badge-rank{position:absolute;top:12px;right:12px;z-index:2;background:var(--paper);color:var(--navy);font-weight:900;font-size:.85rem;padding:5px 11px}
+.portrait .nameblock{position:relative;z-index:2}
+.portrait .nameblock .nm{font-size:1.5rem;font-weight:900;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.portrait .nameblock .sub{font-size:.92rem;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.tbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);align-items:center}
+.meta .role{font-weight:900;color:var(--red-dark)}
+@media (prefers-color-scheme:dark){.meta .role{color:#ff7a86}}
+.meta .star{color:var(--gold);font-weight:900}
+.agents{font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{background:var(--surface2);border:1px solid var(--line);padding:3px 10px;font-size:.84rem;font-weight:700;border-radius:999px}
+.nextline{font-size:.92rem;color:var(--muted)}
+.nextline b{color:var(--ink)}
+.tfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tprice{font-size:1.65rem;font-weight:700;line-height:1}
+.tprice small{font-size:.9rem;color:var(--muted);font-weight:500}
+.view-btn{background:var(--red);color:#fff;font-weight:900;padding:12px 18px;min-height:46px;border:none;cursor:pointer;font-size:1rem}
+.view-btn:hover{background:var(--red-dark)}
+.empty{grid-column:1/-1;border:1px dashed var(--line);background:var(--surface);padding:48px;text-align:center;color:var(--muted)}
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.step .no{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-.step h3{font-size:16px;margin-bottom:6px}
-.step p{color:var(--muted);font-size:14px}
+.steps-sec{padding-top:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--surface);border:1px solid var(--line);padding:24px}
+.step .no{font-family:'Barlow Condensed',sans-serif;font-size:2.6rem;color:var(--red);font-weight:700;line-height:1}
+.step h3{font-size:1.18rem;font-weight:900;margin:8px 0 6px}
+.step p{color:var(--muted)}
 /* faq */
-.faq{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--card)}
-.faq button{width:100%;background:none;border:none;color:var(--text);text-align:left;padding:16px 18px;font-size:16px;cursor:pointer;font-weight:700}
-.faq .a{display:none;padding:0 18px 16px;color:var(--muted);font-size:14px}
-.faq.open .a{display:block}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+.faq-sec{padding-top:0}
+details.faq{background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
+details.faq summary{padding:16px 20px;font-weight:900;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:'Barlow Condensed',sans-serif;color:var(--red);font-size:1.5rem;font-weight:700;line-height:1}
+details.faq[open] summary::after{content:"–"}
+details.faq .a{padding:0 20px 18px;color:var(--muted)}
+/* footer */
+footer{background:var(--navy);color:#cfd6dc;padding:36px 0 44px}
+footer .fbrand{color:#fff;font-weight:900;font-size:1.05rem;margin-bottom:8px}
+footer .fnote{font-size:.92rem;color:#93a1ab}
 /* modal */
-.overlay{display:none;position:fixed;inset:0;background:rgba(5,9,17,.8);z-index:100;overflow-y:auto;padding:20px 12px}
-.overlay.open{display:block}
-.modal{background:var(--bg2);border:1px solid var(--line);border-radius:16px;max-width:640px;margin:0 auto;padding:0 0 24px;overflow:hidden;position:relative}
-.modal .close{position:absolute;top:12px;right:12px;z-index:2;background:rgba(11,18,32,.85);color:#fff;border:1px solid var(--line);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
-.modal .portrait{max-width:360px;margin:0 auto}
-.modal .inner{padding:20px 22px 0}
-.modal h3{font-size:24px}
-.modal h4{margin:18px 0 8px;font-size:16px;color:var(--red)}
-.modal p{color:#c7d3e2;font-size:15px}
-.schedule{color:var(--muted);font-size:14px}
-form label{display:block;font-size:14px;margin:12px 0 5px;color:var(--muted)}
-form input,form select,form textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font-size:15px}
-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-form .submit{width:100%;margin-top:18px}
-.msg{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
-.msg.ok{display:block;background:#123524;border:1px solid #2e7d52;color:#a9e8c6}
-.msg.err{display:block;background:#3a1620;border:1px solid var(--red);color:#ffb3ba}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(8,14,20,.68);z-index:60;align-items:flex-end;justify-content:center}
+.backdrop.open{display:flex}
+.modal{background:var(--bg);width:min(760px,100%);max-height:92dvh;overflow-y:auto;position:relative}
+.m-portrait{width:min(360px,100%);aspect-ratio:4/5;margin:0 auto}
+.modal .close{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;background:rgba(15,25,35,.82);color:#fff;border:none;font-size:1.1rem;cursor:pointer}
+.m-body{padding:24px}
+.m-body h3{font-size:1.6rem;font-weight:900;line-height:1.25}
+.m-sub{color:var(--muted);margin-top:4px}
+.m-body h4{margin:24px 0 10px;font-size:1.05rem;font-weight:900}
+.m-bio{color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-cell{background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.info-cell .il{font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+.info-cell .iv{font-size:1.02rem;font-weight:700;margin-top:2px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 16px;min-height:44px;font-weight:800;cursor:pointer;font-size:.95rem}
+.slot[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:800;font-size:.94rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;font-size:1rem;font-family:inherit}
+.field textarea{min-height:76px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary{background:var(--navy);color:var(--paper);padding:16px 18px;line-height:1.7;margin:6px 0 14px}
+.submit{width:100%;background:var(--red);color:#fff;font-weight:900;font-size:1.05rem;padding:15px;min-height:54px;border:none;cursor:pointer}
+.submit:hover{background:var(--red-dark)}
+.submit:disabled{background:#8a939c;cursor:wait}
+.submit.done{background:var(--ok)}
+.form-note{color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
+.msg{margin-top:14px;padding:12px 14px;font-size:.94rem;display:none;border:1px solid var(--line);background:var(--surface)}
+.msg.ok{display:block;border-color:var(--ok);color:var(--ok)}
+.msg.err{display:block;border-color:var(--red);color:var(--red-dark)}
+@media (prefers-color-scheme:dark){.msg.err{color:#ff7a86}}
 .fallback{display:none;margin-top:14px}
 .fallback.show{display:block}
-.fallback textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:11px 12px;font-size:14px;min-height:110px}
+.fallback textarea{width:100%;min-height:110px;padding:11px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:0;font-size:.94rem;font-family:inherit}
+.copy-btn{margin-top:10px;background:var(--navy);color:var(--paper);font-weight:900;padding:12px 20px;min-height:46px;border:none;cursor:pointer}
 .hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
 .loading{text-align:center;color:var(--muted);padding:40px 0}
-@media(max-width:820px){
-  .skills,.grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .hero h1{font-size:34px}
+/* responsive */
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:700px){
+  .backdrop{align-items:center;padding:24px}
+  .modal{max-height:90dvh}
 }
-@media(max-width:540px){
-  .skills,.grid,.ctypes,.steps,form .row{grid-template-columns:1fr}
-  section{padding:42px 0}
-  .hero{padding:52px 0 44px}
-  .btn.ghost{margin-left:0;margin-top:10px}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:40px;gap:26px}
+  .hero-img img{aspect-ratio:16/10}
+}
+@media(max-width:820px){
+  .courses{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .nav-cta{margin-left:auto}
+}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .info-grid,.two{grid-template-columns:1fr}
+  .m-portrait .badge-rank{right:64px}
+}
+@media(max-width:520px){.skills{grid-template-columns:1fr}}
+@media(max-width:699px){
+  .modal{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <span class="logo">特戰英豪<span>教學</span></span>
-  <a href="#skills">會練到的六件事</a>
-  <a href="#courses">兩種上課方式</a>
-  <a href="#teachers">教師陣容</a>
-  <a href="#how">上課方式</a>
-  <a href="#faq">常見問題</a>
+  <span class="brand"><span class="logo cut10" aria-hidden="true">V</span>特戰英豪教學</span>
+  <div class="nav-links">
+    <a href="#skills">會練到的六件事</a>
+    <a href="#courses">兩種上課方式</a>
+    <a href="#teachers">教師陣容</a>
+    <a href="#how">上課方式</a>
+    <a href="#faq">常見問題</a>
+  </div>
+  <a class="nav-cta cut10" href="#teachers">挑選教師</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1 id="hero-title">特戰英豪教學<br><span>1 對 1 教練</span>陪你上分</h1>
-  <p id="hero-subtitle">不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。</p>
-  <a class="btn" href="#teachers">挑選教練</a>
-  <a class="btn ghost" href="#courses">看上課方式</a>
-  <div class="stats">
-    <div><b id="stat-teachers">–</b><small>位教練</small></div>
-    <div><b id="stat-price">–</b><small>起價（每小時）</small></div>
-    <div><b>2 種</b><small>上課方式</small></div>
+  <div>
+    <p class="hero-eyebrow en" id="hero-eyebrow">VALORANT COACHING</p>
+    <h1 id="hero-title">特戰英豪教學<br><span>1 對 1 教練</span>陪你上分</h1>
+    <p class="desc" id="hero-subtitle">不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。</p>
+    <div class="seg" role="group" aria-label="選擇課型">
+      <button type="button" id="hero-one" aria-pressed="true">1 對 1 課程</button>
+      <button type="button" id="hero-vod" aria-pressed="false">VOD 檢討</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num en" id="stat-teachers">–</div><div class="lbl" id="stat-teachers-lbl">位教師</div></div>
+      <div><div class="num en" id="stat-price">–</div><div class="lbl">每堂起價</div></div>
+      <div><div class="num en">60 分鐘</div><div class="lbl">每堂時長</div></div>
+    </div>
   </div>
+  <div class="hero-img cut34"><img id="hero-img" alt="特戰英豪教學課程示意圖"></div>
 </div></header>
 
-<section id="skills"><div class="wrap">
-  <h2><span class="bar"></span>會練到的六件事</h2>
-  <p class="sub">不論你卡在哪個牌位，這六件事決定了你能不能往上爬。</p>
-  <div class="skills" id="skills-list">
-    <div class="skill"><div class="no">01</div><h3>槍法訓練</h3><p>急停、預瞄、爆頭線與滑鼠控制，把對槍從碰運氣變成穩定輸出。</p></div>
-    <div class="skill"><div class="no">02</div><h3>進點時機</h3><p>什麼時候該衝、什麼時候該等道具，進點不再第一個倒下。</p></div>
-    <div class="skill"><div class="no">03</div><h3>技能道具</h3><p>閃、煙、箭與陷阱的點位和時機，讓技能真正幫到隊友。</p></div>
-    <div class="skill"><div class="no">04</div><h3>戰術決策</h3><p>經濟管理、買槍時機與回合節奏，用腦袋贏下槍法贏不了的回合。</p></div>
-    <div class="skill"><div class="no">05</div><h3>殘局處理</h3><p>1 對多時怎麼用時間、聲音和站位換勝率，殘局不再慌。</p></div>
-    <div class="skill"><div class="no">06</div><h3>地圖理解</h3><p>每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。</p></div>
+<section class="skills-sec" id="skills"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow en">SKILLS</p>
+    <h2>會練到的六件事</h2>
+    <p class="desc">不論你卡在哪個牌位，這六件事決定了你能不能往上爬。</p>
   </div>
+  <div class="skills" id="skills-list"></div>
 </div></section>
 
 <section id="courses"><div class="wrap">
-  <h2><span class="bar"></span>兩種上課方式</h2>
-  <p class="sub">點選一種，下方教師價格會跟著切換。</p>
-  <div class="ctypes">
-    <button type="button" class="ctype" id="ctype-one" data-course="one_on_one">
-      <span class="tag" id="tag-one">即時互動</span>
-      <h3 id="title-one">1 對 1 課程</h3>
-      <ul id="points-one">
-        <li>與教練語音連線即時上課</li>
-        <li>靶場、死鬥與自訂對局實作糾正</li>
-        <li>課後附本週練習菜單</li>
-        <li>適合想改習慣、練槍法與道具</li>
-      </ul>
-      <div class="from">起價 <b id="from-one">–</b> / 小時</div>
+  <div class="head">
+    <p class="eyebrow en">COURSES</p>
+    <h2>兩種上課方式</h2>
+    <p class="desc">點選一種，下方教師價格會跟著切換。</p>
+  </div>
+  <div class="courses">
+    <button type="button" class="course cut22" id="course-one" aria-pressed="true">
+      <span class="cimg"><img id="cimg-one" alt="1 對 1 課程示意圖"></span>
+      <span class="cbody">
+        <span class="clabel en">ONE ON ONE</span>
+        <h3 id="title-one">1 對 1 課程</h3>
+        <span class="tag" id="tag-one">即時互動</span>
+        <ul id="points-one"></ul>
+        <span class="cfoot"><span class="cprice en"><span id="from-one">NT$–</span> <small>起 / 堂</small></span><span class="pick cut10" id="pick-one">目前選擇</span></span>
+      </span>
     </button>
-    <button type="button" class="ctype" id="ctype-vod" data-course="vod">
-      <span class="tag" id="tag-vod">彈性時間</span>
-      <h3 id="title-vod">VOD 檢討</h3>
-      <ul id="points-vod">
-        <li>上傳你的對戰錄影連結</li>
-        <li>教練逐回合拆解決策與失誤</li>
-        <li>標好時間軸，重點一次講清楚</li>
-        <li>適合槍法到瓶頸、想靠決策上分</li>
-      </ul>
-      <div class="from">起價 <b id="from-vod">–</b> / 小時</div>
+    <button type="button" class="course cut22" id="course-vod" aria-pressed="false">
+      <span class="cimg"><img id="cimg-vod" alt="VOD 檢討示意圖"></span>
+      <span class="cbody">
+        <span class="clabel en">VOD REVIEW</span>
+        <h3 id="title-vod">VOD 檢討</h3>
+        <span class="tag" id="tag-vod">彈性時間</span>
+        <ul id="points-vod"></ul>
+        <span class="cfoot"><span class="cprice en"><span id="from-vod">NT$–</span> <small>起 / 堂</small></span><span class="pick cut10" id="pick-vod">就選這個</span></span>
+      </span>
     </button>
   </div>
 </div></section>
 
 <section id="teachers"><div class="wrap">
-  <h2><span class="bar"></span>教師陣容</h2>
-  <p class="sub">依角色、課型或關鍵字找到適合你的教練，點卡片看完整介紹並預約。</p>
+  <div class="head">
+    <p class="eyebrow en">COACHES</p>
+    <h2>教師陣容</h2>
+    <p class="desc">依角色、課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。</p>
+  </div>
   <div class="demo-banner" id="demo-banner" style="display:none">目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。</div>
-  <div class="controls">
-    <input type="search" id="q" placeholder="搜尋教師、特務或專長…">
-    <div class="toggle" role="group" aria-label="課型">
-      <button type="button" id="tg-one" class="active">1 對 1</button>
-      <button type="button" id="tg-vod">VOD 檢討</button>
+  <div class="tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="search" id="q" placeholder="搜尋教師、特務或專長…" aria-label="搜尋教師">
     </div>
-    <select id="sort" aria-label="排序">
+    <div class="seg light" role="group" aria-label="課型">
+      <button type="button" id="tg-one" aria-pressed="true">1 對 1</button>
+      <button type="button" id="tg-vod" aria-pressed="false">VOD 檢討</button>
+    </div>
+    <select class="sort" id="sort" aria-label="排序">
       <option value="rating">評分最高</option>
+      <option value="lessons">授課堂數最多</option>
       <option value="price-asc">價格低到高</option>
       <option value="price-desc">價格高到低</option>
     </select>
   </div>
-  <div class="controls"><div class="chips" id="role-chips">
-    <button type="button" class="chip active" data-role="">全部</button>
-    <button type="button" class="chip" data-role="決鬥者">決鬥者</button>
-    <button type="button" class="chip" data-role="先鋒">先鋒</button>
-    <button type="button" class="chip" data-role="控場者">控場者</button>
-    <button type="button" class="chip" data-role="守衛">守衛</button>
-  </div></div>
+  <div class="chips" id="role-chips" role="group" aria-label="依角色篩選">
+    <button type="button" class="chip" data-role="" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-role="決鬥者" aria-pressed="false">決鬥者</button>
+    <button type="button" class="chip" data-role="先鋒" aria-pressed="false">先鋒</button>
+    <button type="button" class="chip" data-role="控場者" aria-pressed="false">控場者</button>
+    <button type="button" class="chip" data-role="守衛" aria-pressed="false">守衛</button>
+  </div>
+  <p class="result-count" id="result-count"></p>
   <div class="grid" id="grid"><div class="loading">教師資料載入中…</div></div>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <h2><span class="bar"></span>上課方式</h2>
-  <p class="sub">四個步驟，從預約到上課都很簡單。</p>
-  <div class="steps" id="steps-list">
-    <div class="step"><div class="no">1</div><h3>挑選教練</h3><p>依角色、專長與價格找到適合你的教練，看完整介紹與教學風格。</p></div>
-    <div class="step"><div class="no">2</div><h3>線上預約</h3><p>選課型、日期與時段，填暱稱和聯絡方式送出預約。</p></div>
-    <div class="step"><div class="no">3</div><h3>教練聯繫</h3><p>教練收到通知後會透過你留的聯絡方式確認上課細節。</p></div>
-    <div class="step"><div class="no">4</div><h3>準時上課</h3><p>1 對 1 準時上線；VOD 檢討請先準備好對戰錄影連結。</p></div>
+<section class="steps-sec" id="how"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow en">HOW IT WORKS</p>
+    <h2>上課方式</h2>
+    <p class="desc">三個步驟，從預約到上課都很簡單。</p>
   </div>
+  <div class="steps" id="steps-list"></div>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <h2><span class="bar"></span>常見問題</h2>
-  <p class="sub">第一次預約前，先看這裡。</p>
-  <div id="faq-list">
-  <div class="faq"><button type="button">1 對 1 和 VOD 檢討差在哪？</button><div class="a">1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。</div></div>
-  <div class="faq"><button type="button">新手可以上課嗎？</button><div class="a">可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。</div></div>
-  <div class="faq"><button type="button">預約後多久會收到回覆？</button><div class="a">預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。</div></div>
-  <div class="faq"><button type="button">VOD 檢討的錄影要怎麼準備？</button><div class="a">把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。</div></div>
-  <div class="faq"><button type="button">可以改期或取消嗎？</button><div class="a">需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。</div></div>
+<section class="faq-sec" id="faq"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow en">FAQ</p>
+    <h2>常見問題</h2>
+    <p class="desc">第一次預約前，先看這裡。</p>
   </div>
+  <div id="faq-list"></div>
 </div></section>
 
-<footer><div class="wrap" id="footer-note">特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。</div></footer>
+<footer><div class="wrap">
+  <div class="fbrand">特戰英豪教學</div>
+  <p class="fnote" id="footer-note">特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。</p>
+</div></footer>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="m-name">
   <div class="modal">
-    <button type="button" class="close" id="modal-close" aria-label="關閉">×</button>
-    <div class="portrait" id="m-portrait"></div>
-    <div class="inner">
+    <button type="button" class="close" id="modal-close" aria-label="關閉">✕</button>
+    <div class="portrait m-portrait" id="m-portrait"></div>
+    <div class="m-body">
       <h3 id="m-name"></h3>
-      <p class="meta" id="m-meta"></p>
-      <div class="tags" id="m-tags"></div>
-      <h4>教師介紹</h4><p id="m-intro"></p>
-      <h4>教學風格</h4><p id="m-style"></p>
-      <h4>開課時間</h4><p class="schedule" id="m-schedule"></p>
-      <h4>預約課程</h4>
+      <p class="m-sub" id="m-sub"></p>
+      <div class="tags" id="m-tags" style="margin-top:10px"></div>
+      <h4>教師介紹</h4><p class="m-bio" id="m-intro"></p>
+      <h4>教學風格</h4><p class="m-bio" id="m-style"></p>
+      <h4>課程與價格</h4>
+      <div class="info-grid" id="m-info"></div>
+      <h4>可上課時段</h4>
+      <p class="m-bio" id="m-schedule"></p>
+      <div class="slots" id="m-slots" style="margin-top:8px"></div>
+      <h4>送出預約</h4>
       <form id="book-form" novalidate>
         <div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off"></label></div>
-        <label for="f-course">課型</label>
-        <select id="f-course"></select>
-        <div class="row">
-          <div><label for="f-date">日期</label><select id="f-date"></select></div>
-          <div><label for="f-time">時段</label><select id="f-time"></select></div>
+        <div class="field"><label for="f-course">課型</label><select id="f-course"></select></div>
+        <div class="field"><label for="f-date">日期</label><select id="f-date"></select></div>
+        <div class="field"><label>時段</label><div class="slots" id="f-times"></div></div>
+        <div class="two">
+          <div class="field"><label for="f-nick">暱稱</label><input id="f-nick" type="text" placeholder="你的暱稱" required></div>
+          <div class="field"><label for="f-contact">聯絡方式</label><input id="f-contact" type="text" placeholder="Discord 或其他聯絡方式" required></div>
         </div>
-        <div class="row">
-          <div><label for="f-nick">暱稱</label><input id="f-nick" type="text" placeholder="你的暱稱" required></div>
-          <div><label for="f-contact">聯絡方式</label><input id="f-contact" type="text" placeholder="Discord 或其他聯絡方式" required></div>
-        </div>
-        <label for="f-topic">想學主題（選填）</label>
-        <input id="f-topic" type="text" placeholder="例如：進點時機、殘局處理">
-        <div id="vod-wrap" style="display:none">
-          <label for="f-vod">對戰錄影連結</label>
-          <input id="f-vod" type="url" placeholder="https://…">
-        </div>
-        <p class="meta" id="f-price" style="margin-top:12px"></p>
-        <button type="submit" class="btn submit" id="f-submit">送出預約</button>
+        <div class="field"><label for="f-topic">想學主題（選填）</label><input id="f-topic" type="text" placeholder="例如：進點時機、殘局處理"></div>
+        <div class="field" id="vod-wrap" style="display:none"><label for="f-vod">對戰錄影連結</label><input id="f-vod" type="url" placeholder="https://…"></div>
+        <div class="summary" id="f-summary"></div>
+        <button type="submit" class="submit cut12" id="f-submit">送出預約</button>
+        <p class="form-note">送出後教練會收到通知，並透過你留的聯絡方式與你確認。</p>
         <div class="msg" id="f-msg"></div>
         <div class="fallback" id="f-fallback">
-          <label for="f-copy">預約訊息（複製後傳給教練）</label>
-          <textarea id="f-copy" readonly></textarea>
-          <button type="button" class="btn ghost" id="f-copybtn" style="margin:10px 0 0">複製預約訊息</button>
+          <div class="field"><label for="f-copy">預約訊息（複製後傳給教練）</label><textarea id="f-copy" readonly></textarea></div>
+          <button type="button" class="copy-btn cut10" id="f-copybtn">複製預約訊息</button>
         </div>
       </form>
     </div>
@@ -293,9 +393,10 @@ form .submit{width:100%;margin-top:18px}
 </div>
 <script>
 "use strict";
-var state = { teachers: [], course: "one_on_one", role: "", q: "", sort: "rating", relayUrl: "", current: null};
+var state = { teachers: [], course: "one_on_one", role: "", q: "", sort: "rating", relayUrl: "", current: null, selTime: ""};
 var WEEK = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
 var COURSE_LABEL = { one_on_one: "1 對 1 課程", vod: "VOD 檢討"};
+var IMG_BASE = "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/";
 
 function esc(s) {
 return String(s == null? "": s).replace(/[&<>"']/g, function (c) {
@@ -306,11 +407,13 @@ function priceOf(t, course) {
 if (course === "vod" && t.vodPricePerHour!= null) return t.vodPricePerHour;
 return t.pricePerHour;
 }
+function priceUnit(course) { return course === "vod"? "/ 場檢討": "/ 堂 60 分鐘";}
 function fmtDate(d) { return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WEEK[d.getDay()] + "）";}
 function isoDate(d) {
 var m = String(d.getMonth() + 1).padStart(2, "0"), day = String(d.getDate()).padStart(2, "0");
 return d.getFullYear() + "-" + m + "-" + day;
 }
+function sortedWeekdays(t) { return t.weekdays.slice().sort(function (a, b) { return a - b;});}
 function nextSlot(t) {
 var now = new Date();
 for (var i = 0; i < 14; i++) {
@@ -323,16 +426,21 @@ var parts = times[j].split(":");
 var slot = new Date(d.getFullYear(), d.getMonth(), d.getDate(), +parts[0], +parts[1]);
 if (slot <= now) continue;
 }
-return fmtDate(d) + " " + times[j];
+return WEEK[d.getDay()] + " " + times[j];
 }
 }
-return "近期無時段";
+return "";
 }
 function portraitHTML(t) {
 var first = esc((t.name || "?").trim().charAt(0));
-var ph = '<div class="ph" style="background:' + esc(t.accent || "#24344d") + '">' + first + "</div>";
-var img = t.photo? '<img src="' + esc(t.photo) + '" alt="' + esc(t.name) + ' 照片" onerror="this.outerHTML=\'' + ph.replace(/'/g, "\\'") + '\'">': ph;
-return img + '<span class="rank-badge">' + esc(t.rank) + "</span>" + (t.isDemo? '<span class="demo-badge">示範</span>': "");
+var accent = /^#[0-9A-Fa-f]{6}$/.test(t.accent || "")? t.accent: "#ff4655";
+var html = '<span class="phbg" style="background:linear-gradient(140deg,#101c26,' + accent + ' 130%)"><span class="ph-initial">' + first + "</span></span>";
+if (t.photo) html += '<img src="' + esc(t.photo) + '" alt="' + esc(t.name) + ' 照片" loading="lazy" onerror="this.style.display=\'none\'">';
+html += '<span class="overlay"></span>';
+if (t.isDemo) html += '<span class="badge-demo">示範教師</span>';
+html += '<span class="badge-rank cut7">' + esc(t.rank) + "</span>";
+html += '<span class="nameblock"><span class="nm">' + esc(t.name) + '</span><br><span class="sub">' + esc(t.role) + " · " + esc(t.headline) + "</span></span>";
+return html;
 }
 function render() {
 var grid = document.getElementById("grid");
@@ -348,30 +456,40 @@ return true;
 list.sort(function (a, b) {
 if (state.sort === "price-asc") return priceOf(a, state.course) - priceOf(b, state.course);
 if (state.sort === "price-desc") return priceOf(b, state.course) - priceOf(a, state.course);
+if (state.sort === "lessons") return b.lessonsCount - a.lessonsCount;
 return b.rating - a.rating;
 });
+document.getElementById("result-count").textContent = "共 " + list.length + " 位教師 · 目前顯示「" + COURSE_LABEL[state.course] + "」價格";
 if (!list.length) { grid.innerHTML = '<div class="empty">找不到符合條件的教師，換個篩選試試。</div>'; return;}
 grid.innerHTML = list.map(function (t) {
-return '<button type="button" class="tcard" data-id="' + t.id + '">' +
-'<div class="portrait">' + portraitHTML(t) + "</div>" +
-'<div class="tbody"><h3>' + esc(t.name) + "</h3>" +
-'<p class="headline">' + esc(t.headline) + "</p>" +
-'<p class="meta">' + esc(t.role) + " · 主玩 " + esc(t.agents.join(" / ")) + "</p>" +
-'<p class="meta">★ ' + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）· 已上 " + t.lessonsCount + " 堂 · " + t.experienceYears + " 年經驗</p>" +
+var ns = nextSlot(t);
+var wds = sortedWeekdays(t).map(function (w) { return WEEK[w];}).join("、");
+var next = ns? "最近可上課：<b>" + esc(ns) + "</b>（" + esc(wds) + "）": "最近可上課：近期無時段（" + esc(wds) + "）";
+return '<article class="tcard cut20">' +
+'<div class="portrait" data-open="' + t.id + '" role="button" tabindex="0" aria-label="查看 ' + esc(t.name) + ' 介紹">' + portraitHTML(t) + "</div>" +
+'<div class="tbody">' +
+'<p class="meta"><span class="role">' + esc(t.role) + '</span><span class="star">★ ' + t.rating.toFixed(1) + "</span><span>已授課 " + t.lessonsCount + " 堂</span></p>" +
+'<p class="agents">主玩特務：' + esc(t.agents.join(" · ")) + "</p>" +
 '<div class="tags">' + t.topics.map(function (x) { return "<span>" + esc(x) + "</span>";}).join("") + "</div>" +
-'<div class="tfoot"><div class="price"><b>NT$' + priceOf(t, state.course) + '</b> <small>/ 小時 · ' + COURSE_LABEL[state.course] + '</small></div>' +
-'<div class="next">最近可預約<br>' + esc(nextSlot(t)) + "</div></div></div></button>";
+'<p class="nextline">' + next + "</p>" +
+'<div class="tfoot"><span class="tprice en">NT$' + priceOf(t, state.course) + " <small>" + priceUnit(state.course) + "</small></span>" +
+'<button type="button" class="view-btn cut10" data-open="' + t.id + '">查看介紹</button></div>' +
+"</div></article>";
 }).join("");
-Array.prototype.forEach.call(grid.querySelectorAll(".tcard"), function (el) {
-el.addEventListener("click", function () { openTeacher(+el.getAttribute("data-id"));});
+Array.prototype.forEach.call(grid.querySelectorAll("[data-open]"), function (el) {
+el.addEventListener("click", function () { openTeacher(+el.getAttribute("data-open"));});
+el.addEventListener("keydown", function (ev) {
+if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openTeacher(+el.getAttribute("data-open"));}
+});
 });
 }
 function setCourse(course) {
 state.course = course;
-document.getElementById("ctype-one").classList.toggle("active", course === "one_on_one");
-document.getElementById("ctype-vod").classList.toggle("active", course === "vod");
-document.getElementById("tg-one").classList.toggle("active", course === "one_on_one");
-document.getElementById("tg-vod").classList.toggle("active", course === "vod");
+[["course-one", "one_on_one"], ["course-vod", "vod"], ["tg-one", "one_on_one"], ["tg-vod", "vod"], ["hero-one", "one_on_one"], ["hero-vod", "vod"]].forEach(function (p) {
+document.getElementById(p[0]).setAttribute("aria-pressed", course === p[1]? "true": "false");
+});
+document.getElementById("pick-one").textContent = course === "one_on_one"? "目前選擇": "就選這個";
+document.getElementById("pick-vod").textContent = course === "vod"? "目前選擇": "就選這個";
 render();
 }
 function openTeacher(id) {
@@ -380,20 +498,35 @@ if (!t) return;
 state.current = t;
 document.getElementById("m-portrait").innerHTML = portraitHTML(t);
 document.getElementById("m-name").textContent = t.name;
-document.getElementById("m-meta").textContent = t.rank + " · " + t.role + " · 主玩 " + t.agents.join(" / ") + " · ★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）· 已上 " + t.lessonsCount + " 堂 · " + t.experienceYears + " 年經驗";
+document.getElementById("m-sub").textContent = t.rank + " · " + t.role + " · 主玩 " + t.agents.join(" · ");
 document.getElementById("m-tags").innerHTML = t.topics.map(function (x) { return "<span>" + esc(x) + "</span>";}).join("");
 document.getElementById("m-intro").textContent = t.intro;
 document.getElementById("m-style").textContent = t.teachingStyle;
-document.getElementById("m-schedule").textContent = "每" + t.weekdays.slice().sort().map(function (w) { return WEEK[w].replace("週", "");}).join("、") + " · " + t.times.join("、");
+var cells = [
+["1 對 1 課程", "NT$" + priceOf(t, "one_on_one") + " / 堂"],
+["VOD 檢討", "NT$" + priceOf(t, "vod") + " / 場"],
+["評分", "★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）"],
+["授課經驗", "已授課 " + t.lessonsCount + " 堂 · " + t.experienceYears + " 年"]
+];
+document.getElementById("m-info").innerHTML = cells.map(function (c) {
+return '<div class="info-cell"><div class="il">' + esc(c[0]) + '</div><div class="iv">' + esc(c[1]) + "</div></div>";
+}).join("");
+document.getElementById("m-schedule").textContent = "每週 " + sortedWeekdays(t).map(function (w) { return WEEK[w].replace("週", "");}).join("、") + " 開課，可選時段如下：";
+document.getElementById("m-slots").innerHTML = t.times.slice().sort().map(function (tm) {
+return '<span class="slot" aria-hidden="true">' + esc(tm) + "</span>";
+}).join("");
 var cs = document.getElementById("f-course");
-cs.innerHTML = t.courseTypes.map(function (c) { return '<option value="' + c + '">' + COURSE_LABEL[c] + "（NT$" + priceOf(t, c) + " / 小時）</option>";}).join("");
+cs.innerHTML = t.courseTypes.map(function (c) { return '<option value="' + c + '">' + COURSE_LABEL[c] + "（NT$" + priceOf(t, c) + " " + priceUnit(c) + "）</option>";}).join("");
 cs.value = t.courseTypes.indexOf(state.course)!== -1? state.course: t.courseTypes[0];
 fillDates(t);
 syncForm();
+var btn = document.getElementById("f-submit");
+btn.disabled = false; btn.textContent = "送出預約"; btn.className = "submit cut12";
 document.getElementById("f-msg").className = "msg";
 document.getElementById("f-fallback").className = "fallback";
-document.getElementById("overlay").className = "overlay open";
+document.getElementById("backdrop").className = "backdrop open";
 document.body.style.overflow = "hidden";
+document.getElementById("modal-close").focus();
 }
 function fillDates(t) {
 var sel = document.getElementById("f-date");
@@ -407,7 +540,7 @@ sel.innerHTML = html || '<option value="">近期無可預約日期</option>';
 fillTimes(t);
 }
 function fillTimes(t) {
-var sel = document.getElementById("f-time");
+var box = document.getElementById("f-times");
 var dateVal = document.getElementById("f-date").value;
 var now = new Date(), isToday = dateVal === isoDate(now);
 var times = t.times.slice().sort().filter(function (tm) {
@@ -415,13 +548,27 @@ if (!isToday) return true;
 var p = tm.split(":");
 return new Date(now.getFullYear(), now.getMonth(), now.getDate(), +p[0], +p[1]) > now;
 });
-sel.innerHTML = times.map(function (tm) { return '<option value="' + tm + '">' + tm + "</option>";}).join("") || '<option value="">此日無時段</option>';
+state.selTime = times.length? times[0]: "";
+box.innerHTML = times.map(function (tm) {
+return '<button type="button" class="slot" data-time="' + tm + '" aria-pressed="' + (tm === state.selTime? "true": "false") + '">' + tm + "</button>";
+}).join("") || '<span class="m-bio">此日無可預約時段</span>';
+Array.prototype.forEach.call(box.querySelectorAll(".slot"), function (b) {
+b.addEventListener("click", function () {
+state.selTime = b.getAttribute("data-time");
+Array.prototype.forEach.call(box.querySelectorAll(".slot"), function (x) { x.setAttribute("aria-pressed", x === b? "true": "false");});
+syncForm();
+});
+});
 }
 function syncForm() {
 var t = state.current; if (!t) return;
 var course = document.getElementById("f-course").value;
 document.getElementById("vod-wrap").style.display = course === "vod"? "block": "none";
-document.getElementById("f-price").textContent = COURSE_LABEL[course] + " · NT$" + priceOf(t, course) + " / 小時";
+var dateVal = document.getElementById("f-date").value;
+var dateLabel = dateVal? fmtDate(new Date(dateVal + "T00:00:00")): "尚未選日期";
+document.getElementById("f-summary").innerHTML =
+"教師：" + esc(t.name) + "<br>課型：" + esc(COURSE_LABEL[course]) + "<br>時間：" + esc(dateLabel) + " " + esc(state.selTime || "尚未選時段") +
+"<br>費用：NT$" + priceOf(t, course) + " " + priceUnit(course);
 }
 function bookingPayload() {
 var t = state.current;
@@ -429,7 +576,7 @@ return {
 teacher: t.name,
 courseType: document.getElementById("f-course").value,
 date: document.getElementById("f-date").value,
-time: document.getElementById("f-time").value,
+time: state.selTime,
 nickname: document.getElementById("f-nick").value.trim(),
 contact: document.getElementById("f-contact").value.trim(),
 vodLink: document.getElementById("f-vod").value.trim(),
@@ -438,7 +585,7 @@ website: document.getElementById("f-website").value
 };
 }
 function bookingText(p) {
-var lines = ["", "教師：" + p.teacher, "課型：" + COURSE_LABEL[p.courseType], "日期時間：" + p.date + " " + p.time, "暱稱：" + p.nickname, "聯絡方式：" + p.contact];
+var lines = ["特戰英豪教學預約", "教師：" + p.teacher, "課型：" + COURSE_LABEL[p.courseType], "日期時間：" + p.date + " " + p.time, "暱稱：" + p.nickname, "聯絡方式：" + p.contact];
 if (p.topic) lines.push("想學主題：" + p.topic);
 if (p.courseType === "vod" && p.vodLink) lines.push("錄影連結：" + p.vodLink);
 return lines.join("\n");
@@ -471,16 +618,18 @@ fetch(state.relayUrl, { method: "POST", headers: { "Content-Type": "text/plain"}
 if (data && data.ok) {
 showMsg(true, "預約已送出！教練收到通知後會透過你留的聯絡方式與你確認。");
 document.getElementById("f-fallback").className = "fallback";
+btn.className = "submit cut12 done"; btn.textContent = "已送出預約";
 } else {
 showMsg(false, "送出失敗，請稍後再試，或複製下方訊息傳給教練。");
 showFallback(p);
+btn.disabled = false; btn.textContent = "送出預約";
 }
 })
 .catch(function () {
 showMsg(false, "連線失敗，請稍後再試，或複製下方訊息傳給教練。");
 showFallback(p);
-})
-.then(function () { btn.disabled = false; btn.textContent = "送出預約";});
+btn.disabled = false; btn.textContent = "送出預約";
+});
 });
 document.getElementById("f-copybtn").addEventListener("click", function () {
 var ta = document.getElementById("f-copy");
@@ -493,33 +642,34 @@ showMsg(true, "已複製預約訊息。");
 }
 });
 document.getElementById("f-course").addEventListener("change", syncForm);
-document.getElementById("f-date").addEventListener("change", function () { if (state.current) fillTimes(state.current);});
-document.getElementById("modal-close").addEventListener("click", closeModal);
-document.getElementById("overlay").addEventListener("click", function (ev) { if (ev.target === this) closeModal();});
+document.getElementById("f-date").addEventListener("change", function () { if (state.current) { fillTimes(state.current); syncForm();}});
 function closeModal() {
-document.getElementById("overlay").className = "overlay";
+document.getElementById("backdrop").className = "backdrop";
 document.body.style.overflow = "";
 }
-document.getElementById("ctype-one").addEventListener("click", function () { setCourse("one_on_one");});
-document.getElementById("ctype-vod").addEventListener("click", function () { setCourse("vod");});
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("backdrop").addEventListener("click", function (ev) { if (ev.target === this) closeModal();});
+document.addEventListener("keydown", function (ev) {
+if (ev.key === "Escape" && document.getElementById("backdrop").classList.contains("open")) closeModal();
+});
+document.getElementById("course-one").addEventListener("click", function () { setCourse("one_on_one");});
+document.getElementById("course-vod").addEventListener("click", function () { setCourse("vod");});
 document.getElementById("tg-one").addEventListener("click", function () { setCourse("one_on_one");});
 document.getElementById("tg-vod").addEventListener("click", function () { setCourse("vod");});
+document.getElementById("hero-one").addEventListener("click", function () { setCourse("one_on_one");});
+document.getElementById("hero-vod").addEventListener("click", function () { setCourse("vod");});
 document.getElementById("q").addEventListener("input", function () { state.q = this.value; render();});
 document.getElementById("sort").addEventListener("change", function () { state.sort = this.value; render();});
 Array.prototype.forEach.call(document.querySelectorAll("#role-chips.chip"), function (chip) {
 chip.addEventListener("click", function () {
-Array.prototype.forEach.call(document.querySelectorAll("#role-chips.chip"), function (c) { c.classList.remove("active");});
-chip.classList.add("active");
+Array.prototype.forEach.call(document.querySelectorAll("#role-chips.chip"), function (c) { c.setAttribute("aria-pressed", "false");});
+chip.setAttribute("aria-pressed", "true");
 state.role = chip.getAttribute("data-role");
 render();
 });
 });
-document.getElementById("faq-list").addEventListener("click", function (ev) {
-var btn = ev.target.closest(".faq > button");
-if (btn) btn.parentNode.classList.toggle("open");
-});
 
-var DEFAULT_SITE = {"courses": {"oneOnOne": {"desc": "即時互動", "points": ["與教練語音連線即時上課", "靶場、死鬥與自訂對局實作糾正", "課後附本週練習菜單", "適合想改習慣、練槍法與道具"], "title": "1 對 1 課程"}, "vod": {"desc": "彈性時間", "points": ["上傳你的對戰錄影連結", "教練逐回合拆解決策與失誤", "標好時間軸，重點一次講清楚", "適合槍法到瓶頸、想靠決策上分"], "title": "VOD 檢討"}}, "demoBanner": "目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。", "faqs": [{"a": "1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。", "q": "1 對 1 和 VOD 檢討差在哪？"}, {"a": "可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。", "q": "新手可以上課嗎？"}, {"a": "預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。", "q": "預約後多久會收到回覆？"}, {"a": "把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。", "q": "VOD 檢討的錄影要怎麼準備？"}, {"a": "需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。", "q": "可以改期或取消嗎？"}], "footerNote": "特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。", "heroSubtitle": "不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。", "heroTitle": "特戰英豪教學<br><span>1 對 1 教練</span>陪你上分", "skills": [{"desc": "急停、預瞄、爆頭線與滑鼠控制，把對槍從碰運氣變成穩定輸出。", "title": "槍法訓練"}, {"desc": "什麼時候該衝、什麼時候該等道具，進點不再第一個倒下。", "title": "進點時機"}, {"desc": "閃、煙、箭與陷阱的點位和時機，讓技能真正幫到隊友。", "title": "技能道具"}, {"desc": "經濟管理、買槍時機與回合節奏，用腦袋贏下槍法贏不了的回合。", "title": "戰術決策"}, {"desc": "1 對多時怎麼用時間、聲音和站位換勝率，殘局不再慌。", "title": "殘局處理"}, {"desc": "每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。", "title": "地圖理解"}], "steps": [{"desc": "依角色、專長與價格找到適合你的教練，看完整介紹與教學風格。", "title": "挑選教練"}, {"desc": "選課型、日期與時段，填暱稱和聯絡方式送出預約。", "title": "線上預約"}, {"desc": "教練收到通知後會透過你留的聯絡方式確認上課細節。", "title": "教練聯繫"}, {"desc": "1 對 1 準時上線；VOD 檢討請先準備好對戰錄影連結。", "title": "準時上課"}]};
+var DEFAULT_SITE = {"heroEyebrow": "VALORANT COACHING", "heroTitle": "特戰英豪教學<br><span>1 對 1 教練</span>陪你上分", "heroSubtitle": "不用再自己猜問題出在哪。高牌位教練一對一即時指導，或逐回合檢討你的對戰錄影，找出卡關的關鍵，一堂課修好一個問題。", "heroImage": IMG_BASE + "hero.webp", "courseImages": {"oneOnOne": IMG_BASE + "hero.webp", "vod": IMG_BASE + "vod.webp"}, "demoBanner": "目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。", "skills": [{"title": "瞄準與身法", "desc": "急停、預瞄與爆頭線，把對槍從碰運氣變成穩定輸出。"}, {"title": "技能運用", "desc": "閃、煙與道具的點位和時機，讓技能真正幫到隊友進點。"}, {"title": "地圖理解", "desc": "每張地圖的關鍵角度、反清路線與守點站位，練成肌肉記憶。"}, {"title": "經濟局決策", "desc": "什麼時候買、什麼時候存，用經濟與回合節奏贏下槍法贏不了的回合。"}, {"title": "殘局處理", "desc": "1 對多時用時間、聲音和站位換勝率，殘局不再慌。"}, {"title": "溝通與指揮", "desc": "清楚報點、喊戰術，讓隊友跟得上你的節奏。"}], "courses": {"oneOnOne": {"title": "1 對 1 課程", "desc": "即時互動", "points": ["與教練語音連線即時上課", "靶場、死鬥與自訂對局實作糾正", "課後附本週練習菜單", "適合想改習慣、練槍法與道具"]}, "vod": {"title": "VOD 檢討", "desc": "彈性時間", "points": ["上傳你的對戰錄影連結", "教練逐回合拆解決策與失誤", "標好時間軸，重點一次講清楚", "適合槍法到瓶頸、想靠決策上分"]}}, "steps": [{"title": "挑教師與課程", "desc": "依角色、專長與價格找到適合你的教練，先看完整介紹與教學風格。"}, {"title": "送出預約", "desc": "選課型、日期與時段，填暱稱和聯絡方式送出，教練會收到通知。"}, {"title": "準時上線開打", "desc": "1 對 1 準時上線連線；VOD 檢討先準備好對戰錄影連結。"}], "faqs": [{"q": "1 對 1 和 VOD 檢討差在哪？", "a": "1 對 1 是與教練即時連線，邊打邊改習慣；VOD 檢討是你提供對戰錄影，教練逐回合拆解你的決策與失誤。想練槍法與道具選 1 對 1，想找出一直輸的原因選 VOD 檢討。"}, {"q": "新手可以上課嗎？", "a": "可以。多位教練有新手入門專長，會從站位、聽聲辨位與基礎技能開始教，節奏放慢、術語講白話。"}, {"q": "預約後多久會收到回覆？", "a": "預約送出後教練會收到通知，並透過你留的聯絡方式聯繫你確認。建議留下常用的 Discord 或其他聯絡方式，確認會更快。"}, {"q": "VOD 檢討的錄影要怎麼準備？", "a": "把一場完整對戰錄影上傳到你常用的影片平台，預約時貼上連結即可。選一場你覺得「明明打得不差卻輸了」的對局，檢討效果最好。"}, {"q": "可以改期或取消嗎？", "a": "需要改期或取消時，直接透過教練聯繫你的方式提前告知即可，雙方再約新的時間。"}], "footerNote": "特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。"};
 function sanitizeTitle(html) {
 var out = esc(html);
 out = out.replace(/&lt;br\s*\/?&gt;/gi, "<br>");
@@ -527,11 +677,16 @@ out = out.replace(/&lt;span&gt;/gi, "<span>").replace(/&lt;\/span&gt;/gi, "</spa
 return out.replace(/\n/g, "<br>");
 }
 function pickSite(data) {
-var d = DEFAULT_SITE, out = JSON.parse(JSON.stringify(d));
-if (!data || typeof data !== "object") return out;
-["heroTitle", "heroSubtitle", "demoBanner", "footerNote"].forEach(function (k) {
+var out = JSON.parse(JSON.stringify(DEFAULT_SITE));
+if (!data || typeof data!== "object") return out;
+["heroEyebrow", "heroTitle", "heroSubtitle", "heroImage", "demoBanner", "footerNote"].forEach(function (k) {
 if (typeof data[k] === "string" && data[k]) out[k] = data[k];
 });
+if (data.courseImages && typeof data.courseImages === "object") {
+["oneOnOne", "vod"].forEach(function (k) {
+if (typeof data.courseImages[k] === "string" && data.courseImages[k]) out.courseImages[k] = data.courseImages[k];
+});
+}
 if (Array.isArray(data.skills) && data.skills.length) out.skills = data.skills;
 if (Array.isArray(data.steps) && data.steps.length) out.steps = data.steps;
 if (Array.isArray(data.faqs) && data.faqs.length) out.faqs = data.faqs;
@@ -547,14 +702,24 @@ if (Array.isArray(c.points) && c.points.length) out.courses[k].points = c.points
 }
 return out;
 }
+function setImg(id, src) {
+var img = document.getElementById(id);
+img.onerror = function () { img.style.display = "none";};
+img.style.display = "";
+img.src = src;
+}
 function renderSite(site) {
+document.getElementById("hero-eyebrow").textContent = site.heroEyebrow;
 document.getElementById("hero-title").innerHTML = sanitizeTitle(site.heroTitle);
 document.getElementById("hero-subtitle").textContent = site.heroSubtitle;
+setImg("hero-img", site.heroImage);
+setImg("cimg-one", site.courseImages.oneOnOne);
+setImg("cimg-vod", site.courseImages.vod);
 document.getElementById("demo-banner").textContent = site.demoBanner;
 document.getElementById("footer-note").textContent = site.footerNote;
 document.getElementById("skills-list").innerHTML = site.skills.map(function (sk, i) {
 var no = String(i + 1).padStart(2, "0");
-return '<div class="skill"><div class="no">' + no + "</div><h3>" + esc(sk.title) + "</h3><p>" + esc(sk.desc) + "</p></div>";
+return '<div class="skill"><div class="no en">' + no + "</div><h3>" + esc(sk.title) + "</h3><p>" + esc(sk.desc) + "</p></div>";
 }).join("");
 document.getElementById("tag-one").textContent = site.courses.oneOnOne.desc;
 document.getElementById("title-one").textContent = site.courses.oneOnOne.title;
@@ -563,10 +728,11 @@ document.getElementById("tag-vod").textContent = site.courses.vod.desc;
 document.getElementById("title-vod").textContent = site.courses.vod.title;
 document.getElementById("points-vod").innerHTML = site.courses.vod.points.map(function (x) { return "<li>" + esc(x) + "</li>";}).join("");
 document.getElementById("steps-list").innerHTML = site.steps.map(function (st, i) {
-return '<div class="step"><div class="no">' + (i + 1) + "</div><h3>" + esc(st.title) + "</h3><p>" + esc(st.desc) + "</p></div>";
+var no = String(i + 1).padStart(2, "0");
+return '<div class="step"><div class="no">' + no + "</div><h3>" + esc(st.title) + "</h3><p>" + esc(st.desc) + "</p></div>";
 }).join("");
 document.getElementById("faq-list").innerHTML = site.faqs.map(function (f) {
-return '<div class="faq"><button type="button">' + esc(f.q) + '</button><div class="a">' + esc(f.a) + "</div></div>";
+return '<details class="faq"><summary>' + esc(f.q) + '</summary><div class="a">' + esc(f.a) + "</div></details>";
 }).join("");
 }
 function load() {
@@ -584,12 +750,17 @@ return r.json();
 }).then(function (data) {
 state.teachers = (data && data.teachers) || [];
 document.getElementById("stat-teachers").textContent = state.teachers.length;
+if (state.teachers.some(function (t) { return t.isDemo;})) {
+document.getElementById("stat-teachers-lbl").textContent = "位教師（示範資料）";
+document.getElementById("demo-banner").style.display = "block";
+}
+if (state.teachers.length) {
 var minOne = Math.min.apply(null, state.teachers.map(function (t) { return priceOf(t, "one_on_one");}));
 var minVod = Math.min.apply(null, state.teachers.map(function (t) { return priceOf(t, "vod");}));
-document.getElementById("stat-price").textContent = "NT$" + Math.min(minOne, minVod);
+document.getElementById("stat-price").textContent = "NT$" + Math.min(minOne, minVod) + " 起";
 document.getElementById("from-one").textContent = "NT$" + minOne;
 document.getElementById("from-vod").textContent = "NT$" + minVod;
-if (state.teachers.some(function (t) { return t.isDemo;})) document.getElementById("demo-banner").style.display = "block";
+}
 setCourse(state.course);
 }).catch(function () {
 document.getElementById("grid").innerHTML = '<div class="empty">教師資料載入失敗，請重新整理頁面。</div>';
