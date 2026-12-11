@@ -320,7 +320,7 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
     </div>
     <select class="sort" id="sort" aria-label="排序">
       <option value="rating">評分最高</option>
-      <option value="lessons" id="sort-lessons-opt">授課堂數最多</option>
+      <option value="lessons" id="sort-lessons-opt" style="display:none">接單數最多</option>
       <option value="price-asc">價格低到高</option>
       <option value="price-desc">價格高到低</option>
     </select>
@@ -494,7 +494,7 @@ var next = ns? "最近可上課：<b>" + esc(ns) + "</b>（" + esc(wds) + "）":
 return '<article class="tcard cut20">' +
 '<div class="portrait" data-open="' + t.id + '" role="button" tabindex="0" aria-label="查看 ' + esc(t.name) + ' 介紹">' + portraitHTML(t, "teacher") + "</div>" +
 '<div class="tbody">' +
-'<p class="meta"><span class="role">' + esc(t.role) + '</span><span class="star">★ ' + t.rating.toFixed(1) + "</span><span>已授課 " + t.lessonsCount + " 堂</span></p>" +
+'<p class="meta"><span class="role">' + esc(t.role) + '</span><span class="star">★ ' + t.rating.toFixed(1) + "</span></p>" +
 '<p class="agents">主玩特務：' + esc(t.agents.join(" · ")) + "</p>" +
 '<div class="tags">' + t.topics.map(function (x) { return "<span>" + esc(x) + "</span>";}).join("") + "</div>" +
 '<p class="nextline">' + next + "</p>" +
@@ -544,7 +544,10 @@ state.service = service;
 document.getElementById("svc-teaching").setAttribute("aria-pressed", service === "teaching"? "true": "false");
 document.getElementById("svc-companion").setAttribute("aria-pressed", service === "companion"? "true": "false");
 document.getElementById("course-seg").style.display = service === "companion"? "none": "";
-document.getElementById("sort-lessons-opt").textContent = service === "companion"? "接單數最多": "授課堂數最多";
+var lessonsOpt = document.getElementById("sort-lessons-opt");
+lessonsOpt.textContent = "接單數最多";
+lessonsOpt.style.display = service === "companion"? "": "none";
+if (service !== "companion" && state.sort === "lessons") { state.sort = "rating"; document.getElementById("sort").value = "rating"; }
 document.getElementById("q").placeholder = service === "companion"? "搜尋陪玩師、特務或標籤…": "搜尋教師、特務或專長…";
 var site = state.site || pickSite(null);
 if (service === "companion") {
@@ -603,8 +606,7 @@ document.getElementById("m-style").textContent = t.teachingStyle;
 var cells = [
 ["1 對 1 課程", "NT$" + priceOf(t, "one_on_one") + " / 堂"],
 ["VOD 檢討", "NT$" + priceOf(t, "vod") + " / 場"],
-["評分", "★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）"],
-["授課堂數", "已授課 " + t.lessonsCount + " 堂"]
+["評分", "★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）"]
 ];
 document.getElementById("m-info").innerHTML = cells.map(function (c) {
 return '<div class="info-cell"><div class="il">' + esc(c[0]) + '</div><div class="iv">' + esc(c[1]) + "</div></div>";

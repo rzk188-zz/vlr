@@ -692,9 +692,8 @@ function renderTeacherForm() {
     '<label>一句話標題</label><input type="text" data-f="headline" value="' + esc(t.headline) + '">' +
     '<div class="row"><div><label>主玩特務（逗號分隔）</label><input type="text" data-f="agents" value="' + esc(t.agents.join(", ")) + '"></div>' +
     '<div><label>專長（逗號分隔）</label><input type="text" data-f="topics" value="' + esc(t.topics.join(", ")) + '"></div></div>' +
-    '<div class="row3"><div><label>評分（0–5）</label><input type="number" step="0.1" min="0" max="5" data-f="rating" value="' + esc(t.rating) + '"></div>' +
-    '<div><label>評價數</label><input type="number" min="0" data-f="reviewCount" value="' + esc(t.reviewCount) + '"></div>' +
-    '<div><label>已上堂數</label><input type="number" min="0" data-f="lessonsCount" value="' + esc(t.lessonsCount) + '"></div></div>' +
+    '<div class="row"><div><label>評分（0–5）</label><input type="number" step="0.1" min="0" max="5" data-f="rating" value="' + esc(t.rating) + '"></div>' +
+    '<div><label>評價數</label><input type="number" min="0" data-f="reviewCount" value="' + esc(t.reviewCount) + '"></div></div>' +
     '<div class="row"><div><label>1 對 1 價格（NT$/小時）</label><input type="number" min="0" data-f="pricePerHour" value="' + esc(t.pricePerHour) + '"></div>' +
     '<div><label>VOD 價格（留空＝同 1 對 1）</label><input type="number" min="0" data-f="vodPricePerHour" value="' + (t.vodPricePerHour == null ? "" : esc(t.vodPricePerHour)) + '"></div></div>' +
     '<label>課型</label><div class="checks">' +
