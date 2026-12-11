@@ -163,6 +163,35 @@
         "ranked",
         "casual"
       ]
+    },
+    {
+      "id": 5,
+      "name": "新陪玩師",
+      "rank": "鑽石",
+      "role": "決鬥者",
+      "agents": [],
+      "tags": [],
+      "rating": 5,
+      "reviewCount": 0,
+      "ordersCount": 0,
+      "experienceYears": 1,
+      "playTypes": [
+        "casual"
+      ],
+      "pricePerHour": 300,
+      "weekdays": [
+        6
+      ],
+      "times": [
+        "20:00"
+      ],
+      "headline": "",
+      "intro": "",
+      "voiceStyle": "",
+      "accent": "#ff8fb5",
+      "photo": null,
+      "isDemo": false,
+      "hidden": false
     }
   ],
   "updatedAt": "2026-12-12"
