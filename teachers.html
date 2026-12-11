@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>挑選教師｜特戰英豪教學 × 陪玩店</title>
+<meta name="description" content="挑選特戰英豪教練：依角色、課型與價格篩選教師，查看介紹並預約 1 對 1 課程或 VOD 檢討。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo cut10" aria-hidden="true">V</span>特戰英豪教學 × 陪玩店</a>
+  <div class="nav-links">
+    <a href="index.html#skills" data-spy="intro">課程介紹</a>
+    <a href="teachers.html" data-spy="teachers">挑選教師</a>
+    <a href="companions.html" data-spy="companions">陪玩服務</a>
+    <a href="index.html#how" data-spy="how">上課流程</a>
+    <a href="index.html#faq" data-spy="faq">常見問題</a>
+  </div>
+  <a class="nav-cta cut10" href="teachers.html">立即預約</a>
+</div></nav>
+<div class="catbar" role="navigation" aria-label="頁面分類">
+  <a href="index.html#skills" data-spy="intro">課程介紹</a>
+  <a href="teachers.html" data-spy="teachers">挑選教師</a>
+  <a href="companions.html" data-spy="companions">陪玩服務</a>
+  <a href="index.html#how" data-spy="how">上課流程</a>
+  <a href="index.html#faq" data-spy="faq">常見問題</a>
+</div>
+<header class="page-hero"><div class="wrap">
+  <p class="cat-tag en">02 · 挑選教師</p>
+  <p class="eyebrow en">COACHES</p>
+  <h1>挑選教師</h1>
+  <p class="desc">依角色、課型或關鍵字找到適合你的教練，點「查看介紹」看完整介紹並預約。</p>
+  <div class="seg" role="group" aria-label="選擇課型" style="margin-top:18px">
+      <button type="button" id="tg-one" aria-pressed="true">1 對 1 課程</button>
+      <button type="button" id="tg-vod" aria-pressed="false">VOD 檢討</button>
+    </div>
+</div></header>
+<section id="teachers"><div class="wrap">
+  <div class="demo-banner" id="demo-banner" style="display:none">目前教師為示範資料，正式名單與照片更新中；價格與時段以教師頁面為準。</div>
+  <div class="tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <input type="search" id="q" placeholder="搜尋教師、特務或專長…" aria-label="搜尋教師">
+    </div>
+    <select class="sort" id="sort" aria-label="排序">
+      <option value="rating">評分最高</option>
+      <option value="price-asc">價格低到高</option>
+      <option value="price-desc">價格高到低</option>
+    </select>
+  </div>
+  <div class="chips" id="role-chips" role="group" aria-label="依角色篩選">
+    <button type="button" class="chip" data-role="" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-role="決鬥者" aria-pressed="false">決鬥者</button>
+    <button type="button" class="chip" data-role="先鋒" aria-pressed="false">先鋒</button>
+    <button type="button" class="chip" data-role="控場者" aria-pressed="false">控場者</button>
+    <button type="button" class="chip" data-role="守衛" aria-pressed="false">守衛</button>
+  </div>
+  <p class="result-count" id="result-count"></p>
+  <div class="grid" id="grid"><div class="loading">教師資料載入中…</div></div>
+
+</div></section>
+<footer><div class="wrap">
+  <div class="fbrand">特戰英豪教學</div>
+  <p class="fnote" id="footer-note">特戰英豪教學 · 本站為非官方粉絲教學服務，與 Riot Games 無關。</p>
+</div></footer>
+<div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="m-name">
+  <div class="modal">
+    <button type="button" class="close" id="modal-close" aria-label="關閉">✕</button>
+    <div class="portrait m-portrait" id="m-portrait"></div>
+    <div class="m-body">
+      <h3 id="m-name"></h3>
+      <p class="m-sub" id="m-sub"></p>
+      <div class="tags" id="m-tags" style="margin-top:10px"></div>
+      <h4 id="m-intro-title">教師介紹</h4><p class="m-bio" id="m-intro"></p>
+      <h4 id="m-style-title">教學風格</h4><p class="m-bio" id="m-style"></p>
+      <h4 id="m-info-title">課程與價格</h4>
+      <div class="info-grid" id="m-info"></div>
+      <h4 id="m-schedule-title">可上課時段</h4>
+      <p class="m-bio" id="m-schedule"></p>
+      <div class="slots" id="m-slots" style="margin-top:8px"></div>
+      <h4>送出預約</h4>
+      <form id="book-form" novalidate>
+        <div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" id="f-website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field"><label for="f-course" id="f-course-label">課型</label><select id="f-course"></select></div>
+        <div class="field" id="hours-field" style="display:none"><label for="f-hours">時數</label><select id="f-hours"><option value="1">1 小時</option><option value="2">2 小時</option><option value="3">3 小時</option></select></div>
+        <div class="field"><label for="f-date">日期</label><select id="f-date"></select></div>
+        <div class="field"><label>時段</label><div class="slots" id="f-times"></div></div>
+        <div class="two">
+          <div class="field"><label for="f-nick">暱稱</label><input id="f-nick" type="text" placeholder="你的暱稱" required></div>
+          <div class="field"><label for="f-contact">聯絡方式</label><input id="f-contact" type="text" placeholder="Discord 或其他聯絡方式" required></div>
+        </div>
+        <div class="field"><label for="f-topic" id="f-topic-label">想學主題（選填）</label><input id="f-topic" type="text" placeholder="例如：進點時機、殘局處理"></div>
+        <div class="field" id="vod-wrap" style="display:none"><label for="f-vod">對戰錄影連結</label><input id="f-vod" type="url" placeholder="https://…"></div>
+        <div class="summary" id="f-summary"></div>
+        <button type="submit" class="submit cut12" id="f-submit">送出預約</button>
+        <p class="form-note" id="f-note">送出後教練會收到通知，並透過你留的聯絡方式與你確認。</p>
+        <div class="msg" id="f-msg"></div>
+        <div class="fallback" id="f-fallback">
+          <div class="field"><label for="f-copy">預約訊息（複製後傳給教練）</label><textarea id="f-copy" readonly></textarea></div>
+          <button type="button" class="copy-btn cut10" id="f-copybtn">複製預約訊息</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
