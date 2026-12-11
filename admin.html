@@ -62,6 +62,7 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
 .tlist{display:flex;flex-direction:column;gap:8px}
 .titem{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .titem.active{border-color:var(--red);background:var(--card2)}
+.titem.hidden-item{opacity:.55}
 .titem .nm{font-weight:700;font-size:15px}
 .titem .mt{color:var(--muted);font-size:12px}
 .titem .ops{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
@@ -213,6 +214,18 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
     <button type="button" class="btn" id="publish-btn">發布到網站</button>
     <div class="pub-status" id="pub-status">資料已載入，尚未發布任何變更。</div>
   </div></div>
+</div>
+
+<div id="del-modal" style="display:none;position:fixed;inset:0;background:rgba(5,10,18,.72);z-index:60;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#14202f;border:1px solid #2b3d55;border-radius:10px;max-width:420px;width:100%;padding:22px;color:#eef3f8">
+    <h3 style="margin:0 0 8px;font-size:18px">移除這位教師？</h3>
+    <p id="del-modal-text" style="margin:0 0 16px;color:#b9c6d6;font-size:14px;line-height:1.6"></p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <button type="button" class="btn" id="del-choice-hide">隱藏這位教師（網站不顯示，之後可隨時恢復）</button>
+      <button type="button" class="btn" id="del-choice-delete" style="background:#7a1f2b">永久刪除（無法復原）</button>
+      <button type="button" class="btn ghost" id="del-choice-cancel">取消</button>
+    </div>
+  </div>
 </div>
 <script id="core-logic">
 "use strict";
@@ -511,18 +524,19 @@ function nextTeacherId() {
   return state.teachers.reduce(function (m, t) { return Math.max(m, t.id || 0); }, 0) + 1;
 }
 function blankTeacher() {
-  return { id: nextTeacherId(), name: "新教師", rank: "鑽石", role: "決鬥者", agents: [], topics: [], rating: 5, reviewCount: 0, lessonsCount: 0, experienceYears: 1, pricePerHour: 500, vodPricePerHour: null, courseTypes: ["one_on_one", "vod"], weekdays: [6], times: ["20:00"], headline: "", intro: "", teachingStyle: "", accent: "#ff4655", photo: null, isDemo: false };
+  return { id: nextTeacherId(), name: "新教師", rank: "鑽石", role: "決鬥者", agents: [], topics: [], rating: 5, reviewCount: 0, lessonsCount: 0, experienceYears: 1, pricePerHour: 500, vodPricePerHour: null, courseTypes: ["one_on_one", "vod"], weekdays: [6], times: ["20:00"], headline: "", intro: "", teachingStyle: "", accent: "#ff4655", photo: null, isDemo: false, hidden: false };
 }
 function renderTeacherList() {
   var el = $("teacher-list");
   el.innerHTML = state.teachers.map(function (t, i) {
-    return '<div class="titem' + (t.id === state.selectedId ? " active" : "") + '" data-id="' + t.id + '">' +
-      '<div class="nm">' + esc(t.name) + (t.isDemo ? ' <span style="color:var(--gold);font-size:12px">示範</span>' : "") + "</div>" +
+    return '<div class="titem' + (t.id === state.selectedId ? " active" : "") + (t.hidden ? " hidden-item" : "") + '" data-id="' + t.id + '">' +
+      '<div class="nm">' + esc(t.name) + (t.isDemo ? ' <span style="color:var(--gold);font-size:12px">示範</span>' : "") + (t.hidden ? ' <span style="color:#ffb3ba;font-size:12px">已隱藏</span>' : "") + "</div>" +
       '<div class="mt">' + esc(t.rank) + " · " + esc(t.role) + " · NT$" + esc(t.pricePerHour) + " / 小時" + (state.pendingPhotos[t.id] ? " · 照片待上傳" : "") + "</div>" +
       '<div class="ops">' +
       '<button type="button" class="op" data-op="up" data-id="' + t.id + '"' + (i === 0 ? " disabled" : "") + ">↑ 上移</button>" +
       '<button type="button" class="op" data-op="down" data-id="' + t.id + '"' + (i === state.teachers.length - 1 ? " disabled" : "") + ">↓ 下移</button>" +
       '<button type="button" class="op" data-op="dup" data-id="' + t.id + '">複製</button>' +
+      '<button type="button" class="op" data-op="hide" data-id="' + t.id + '">' + (t.hidden ? "顯示" : "隱藏") + "</button>" +
       '<button type="button" class="op del" data-op="del" data-id="' + t.id + '">刪除</button>' +
       "</div></div>";
   }).join("") || '<div class="titem">尚無教師，按下方新增。</div>';
@@ -543,11 +557,12 @@ $("teacher-list").addEventListener("click", function (ev) {
       state.teachers.splice(idx + 1, 0, copy);
       state.selectedId = copy.id;
     }
+    if (op === "hide") {
+      state.teachers[idx].hidden = !state.teachers[idx].hidden;
+    }
     if (op === "del") {
-      if (!confirm("確定要刪除教師「" + state.teachers[idx].name + "」嗎？發布後網站上會移除這位教師。")) return;
-      state.teachers.splice(idx, 1);
-      delete state.pendingPhotos[id];
-      if (state.selectedId === id) state.selectedId = state.teachers.length ? state.teachers[0].id : null;
+      showDeleteChoice(id);
+      return;
     }
     renderTeacherList(); renderTeacherForm(); updateDirty();
     return;
@@ -556,6 +571,32 @@ $("teacher-list").addEventListener("click", function (ev) {
     state.selectedId = +item.getAttribute("data-id");
     renderTeacherList(); renderTeacherForm();
   }
+});
+var delChoiceId = null;
+function showDeleteChoice(id) {
+  var t = state.teachers.filter(function (x) { return x.id === id; })[0];
+  if (!t) return;
+  delChoiceId = id;
+  $("del-modal-text").textContent = "「" + t.name + "」要怎麼處理？隱藏後網站上看不到這位教師、也無法預約，但資料還在，之後按「顯示」就能恢復；永久刪除則整筆移除。兩種都要按「發布到網站」才生效。";
+  $("del-modal").style.display = "flex";
+}
+function closeDeleteChoice() { delChoiceId = null; $("del-modal").style.display = "none"; }
+$("del-choice-cancel").addEventListener("click", closeDeleteChoice);
+$("del-choice-hide").addEventListener("click", function () {
+  var t = state.teachers.filter(function (x) { return x.id === delChoiceId; })[0];
+  if (t) t.hidden = true;
+  closeDeleteChoice();
+  renderTeacherList(); renderTeacherForm(); updateDirty();
+});
+$("del-choice-delete").addEventListener("click", function () {
+  var idx = state.teachers.findIndex(function (x) { return x.id === delChoiceId; });
+  if (idx === -1) { closeDeleteChoice(); return; }
+  var id = delChoiceId;
+  state.teachers.splice(idx, 1);
+  delete state.pendingPhotos[id];
+  if (state.selectedId === id) state.selectedId = state.teachers.length ? state.teachers[0].id : null;
+  closeDeleteChoice();
+  renderTeacherList(); renderTeacherForm(); updateDirty();
 });
 $("add-teacher").addEventListener("click", function () {
   var t = blankTeacher();
@@ -590,6 +631,7 @@ function renderTeacherForm() {
   wrap.innerHTML =
     '<div class="row"><div><label>姓名</label><input type="text" data-f="name" value="' + esc(t.name) + '"></div>' +
     '<div><label>角色</label><select data-f="role">' + roleOptions + "</select></div></div>" +
+    '<label>顯示狀態</label><select id="tf-hidden"><option value="show"' + (!t.hidden ? " selected" : "") + '>顯示中（網站上看得到、可預約）</option><option value="hide"' + (t.hidden ? " selected" : "") + ">已隱藏（網站不顯示、不可預約）</option></select>" +
     '<div class="row"><div><label>牌位</label><select id="tf-rank-base">' + rankOptions + '</select></div>' +
     '<div><label>牌位後綴（例如： 3）</label><input type="text" id="tf-rank-suffix" value="' + esc(rk.suffix) + '"></div></div>' +
     '<label>一句話標題</label><input type="text" data-f="headline" value="' + esc(t.headline) + '">' +
@@ -639,6 +681,10 @@ function bindTeacherForm(t) {
     t.rank = composeRank($("tf-rank-base").value, $("tf-rank-suffix").value);
     renderTeacherList(); updateDirty();
   }
+  $("tf-hidden").addEventListener("change", function () {
+    t.hidden = $("tf-hidden").value === "hide";
+    renderTeacherList(); updateDirty();
+  });
   $("tf-rank-base").addEventListener("change", syncRank);
   $("tf-rank-suffix").addEventListener("input", syncRank);
   $("tf-accent").addEventListener("input", function () {

@@ -748,7 +748,7 @@ fetch("teachers.json?v=" + Date.now()).then(function (r) {
 if (!r.ok) throw new Error("load failed");
 return r.json();
 }).then(function (data) {
-state.teachers = (data && data.teachers) || [];
+state.teachers = ((data && data.teachers) || []).filter(function (t) { return !t.hidden; });
 document.getElementById("stat-teachers").textContent = state.teachers.length;
 if (state.teachers.some(function (t) { return t.isDemo;})) {
 document.getElementById("stat-teachers-lbl").textContent = "位教師（示範資料）";
