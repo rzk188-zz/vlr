@@ -604,7 +604,7 @@ var cells = [
 ["1 對 1 課程", "NT$" + priceOf(t, "one_on_one") + " / 堂"],
 ["VOD 檢討", "NT$" + priceOf(t, "vod") + " / 場"],
 ["評分", "★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）"],
-["授課經驗", "已授課 " + t.lessonsCount + " 堂 · " + t.experienceYears + " 年"]
+["授課堂數", "已授課 " + t.lessonsCount + " 堂"]
 ];
 document.getElementById("m-info").innerHTML = cells.map(function (c) {
 return '<div class="info-cell"><div class="il">' + esc(c[0]) + '</div><div class="iv">' + esc(c[1]) + "</div></div>";
