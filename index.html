@@ -404,7 +404,12 @@ footer .fnote{font-size:.92rem;color:#93a1ab}
 var state = { teachers: [], companions: [], service: "teaching", course: "one_on_one", role: "", q: "", sort: "rating", relayUrl: "", current: null, currentKind: "teacher", selTime: "", site: null};
 var WEEK = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
 var COURSE_LABEL = { one_on_one: "1 對 1 課程", vod: "VOD 檢討"};
-var COMPANION_MODES = ["娛樂陪玩", "上分陪玩", "語音陪聊"];
+var PLAY_TYPE_LABELS = { ranked: "競技雙排", casual: "娛樂陪玩", practice: "新手陪練" };
+function companionModes(t) {
+var modes = (t.playTypes && t.playTypes.length ? t.playTypes : ["casual"]).map(function (p) { return PLAY_TYPE_LABELS[p] || p; });
+if ((t.tags || []).indexOf("語音陪聊") !== -1 && modes.indexOf("語音陪聊") === -1) modes.push("語音陪聊");
+return modes;
+}
 var IMG_BASE = "https://muse.ai/s/te-zhan-ying-hao-jiao-xue-gong-kai-ban-sr6xsxbbxyjqhc/wybtp0-u22bVECZxLOLfF_uq84ZQrAVAiiuHQq_Now8/assets/";
 
 function esc(s) {
@@ -643,7 +648,7 @@ document.getElementById("m-intro").textContent = t.intro;
 document.getElementById("m-style").textContent = t.voiceStyle;
 var cells = [
 ["陪玩價格", "NT$" + t.pricePerHour + " / 小時"],
-["陪玩模式", COMPANION_MODES.join("、")],
+["陪玩模式", companionModes(t).join("、")],
 ["評分", "★ " + t.rating.toFixed(1) + "（" + t.reviewCount + " 則評價）"],
 ["接單經驗", "已接單 " + t.ordersCount + " 單"]
 ];
@@ -655,8 +660,9 @@ document.getElementById("m-slots").innerHTML = t.times.slice().sort().map(functi
 return '<span class="slot" aria-hidden="true">' + esc(tm) + "</span>";
 }).join("");
 var cs = document.getElementById("f-course");
-cs.innerHTML = COMPANION_MODES.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + "</option>";}).join("");
-cs.value = COMPANION_MODES[0];
+var modes = companionModes(t);
+cs.innerHTML = modes.map(function (m) { return '<option value="' + esc(m) + '">' + esc(m) + "</option>";}).join("");
+cs.value = modes[0];
 document.getElementById("f-hours").value = "1";
 fillDates(t);
 syncForm();
@@ -964,7 +970,7 @@ document.getElementById("stat-companions-lbl").textContent = "位陪玩師（示
 }
 if (state.companions.length) {
 var minComp = Math.min.apply(null, state.companions.map(function (t) { return t.pricePerHour;}));
-document.getElementById("hero-companion-note").textContent = "不想上課也沒關係：另有陪玩服務，" + state.companions.length + " 位陪玩師提供娛樂陪玩、上分陪玩與語音陪聊，NT$" + minComp + " / 小時起。";
+document.getElementById("hero-companion-note").textContent = "不想上課也沒關係：另有陪玩服務，" + state.companions.length + " 位陪玩師提供競技雙排、娛樂陪玩與語音陪聊，NT$" + minComp + " / 小時起。";
 }
 updateDemoBanner();
 if (state.service === "companion") render();

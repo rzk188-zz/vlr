@@ -822,7 +822,7 @@ function nextCompanionId() {
   return state.companions.reduce(function (m, t) { return Math.max(m, t.id || 0); }, 0) + 1;
 }
 function blankCompanion() {
-  return { id: nextCompanionId(), name: "新陪玩師", rank: "鑽石", role: "決鬥者", agents: [], tags: [], rating: 5, reviewCount: 0, ordersCount: 0, pricePerHour: 300, weekdays: [6], times: ["20:00"], headline: "", intro: "", voiceStyle: "", accent: "#ff8fb5", photo: null, isDemo: false, hidden: false };
+  return { id: nextCompanionId(), name: "新陪玩師", rank: "鑽石", role: "決鬥者", agents: [], tags: [], rating: 5, reviewCount: 0, ordersCount: 0, experienceYears: 1, playTypes: ["casual"], pricePerHour: 300, weekdays: [6], times: ["20:00"], headline: "", intro: "", voiceStyle: "", accent: "#ff8fb5", photo: null, isDemo: false, hidden: false };
 }
 function renderCompanionList() {
   var el = $("companion-list");
@@ -911,7 +911,9 @@ function renderCompanionForm() {
     '<div class="row3"><div><label>評分（0–5）</label><input type="number" step="0.1" min="0" max="5" data-cf="rating" value="' + esc(t.rating) + '"></div>' +
     '<div><label>評價數</label><input type="number" min="0" data-cf="reviewCount" value="' + esc(t.reviewCount) + '"></div>' +
     '<div><label>接單數</label><input type="number" min="0" data-cf="ordersCount" value="' + esc(t.ordersCount) + '"></div></div>' +
-    '<label>陪玩價格（NT$/小時）</label><input type="number" min="0" data-cf="pricePerHour" value="' + esc(t.pricePerHour) + '">' +
+    '<div class="row"><div><label>陪玩價格（NT$/小時）</label><input type="number" min="0" data-cf="pricePerHour" value="' + esc(t.pricePerHour) + '"></div>' +
+    '<div><label>經驗年數</label><input type="number" min="0" data-cf="experienceYears" value="' + esc(t.experienceYears || 0) + '"></div></div>' +
+    '<label>提供陪玩類型</label><div class="checks">' + [["ranked", "競技雙排（上分）"], ["casual", "娛樂陪玩"], ["practice", "新手陪練"]].map(function (p) { return '<label><input type="checkbox" data-pt="' + p[0] + '"' + ((t.playTypes || []).indexOf(p[0]) !== -1 ? " checked" : "") + "> " + p[1] + "</label>"; }).join("") + "</div>" +
     '<label>可陪玩星期</label><div class="checks">' + weekdayChecks + "</div>" +
     '<label>可陪玩時段（逗號分隔，HH:MM）</label><input type="text" data-cf="times" value="' + esc(t.times.join(", ")) + '">' +
     '<label>陪玩師介紹</label><textarea data-cf="intro">' + esc(t.intro) + "</textarea>" +
@@ -933,7 +935,7 @@ function bindCompanionForm(t) {
       var f = input.getAttribute("data-cf");
       if (f === "agents" || f === "tags" || f === "times") t[f] = splitList(input.value);
       else if (f === "rating") t[f] = parseFloat(input.value) || 0;
-      else if (f === "reviewCount" || f === "ordersCount" || f === "pricePerHour") t[f] = parseInt(input.value, 10) || 0;
+      else if (f === "reviewCount" || f === "ordersCount" || f === "pricePerHour" || f === "experienceYears") t[f] = parseInt(input.value, 10) || 0;
       else if (f === "isDemo") t[f] = input.checked;
       else if (f === "photo") { t[f] = input.value.trim() || null; delete state.pendingCompanionPhotos[t.id]; refreshCompanionPhotoPreview(t); }
       else if (f === "accent") { t[f] = input.value; var c = $("cf-accent"); if (c && /^#[0-9a-fA-F]{6}$/.test(input.value)) c.value = input.value; }
@@ -957,6 +959,17 @@ function bindCompanionForm(t) {
     var txt = wrap.querySelector('[data-cf="accent"]');
     if (txt) txt.value = this.value;
     refreshCompanionPhotoPreview(t); updateDirty();
+  });
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-pt]"), function (cb) {
+    cb.addEventListener("change", function () {
+      var v = cb.getAttribute("data-pt");
+      t.playTypes = t.playTypes || [];
+      var i = t.playTypes.indexOf(v);
+      if (cb.checked && i === -1) t.playTypes.push(v);
+      if (!cb.checked && i !== -1) t.playTypes.splice(i, 1);
+      if (!t.playTypes.length) { t.playTypes.push(v); cb.checked = true; }
+      updateDirty();
+    });
   });
   Array.prototype.forEach.call(wrap.querySelectorAll("[data-cwd]"), function (cb) {
     cb.addEventListener("change", function () {

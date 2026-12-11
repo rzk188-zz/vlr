@@ -1,1 +1,169 @@
-{"companions":[{"accent":"#FF8FB5","agents":["Sage","Killjoy"],"headline":"聲音甜、脾氣好，陪你輕鬆打","hidden":false,"id":1,"intro":"超凡入聖守衛，主玩 Sage 與 Killjoy，守點穩、補血快。陪玩節奏輕鬆不施壓，輸了陪你笑、贏了陪你歡呼，適合下班想放鬆打幾場的你。","isDemo":true,"name":"桃桃","ordersCount":240,"photo":null,"pricePerHour":350,"rank":"超凡入聖 2","rating":4.9,"reviewCount":86,"role":"守衛","tags":["語音陪聊","娛樂陪玩"],"times":["19:00","20:00","21:00","22:00"],"voiceStyle":"甜美溫柔型，語音陪聊不冷場，會主動找話題也會安靜陪你專心打。","weekdays":[1,2,3,4,5,6,0]},{"accent":"#FF4655","agents":["Jett","Raze"],"headline":"槍法硬，帶你穩定上分","hidden":false,"id":2,"intro":"神話 3 決鬥者，Jett 與 Raze 進點果斷、對槍穩定。陪玩以帶飛上分為主，會配合你的打法補位，關鍵回合主動扛起火力。","isDemo":true,"name":"阿曜","ordersCount":180,"photo":null,"pricePerHour":500,"rank":"神話 3","rating":4.8,"reviewCount":64,"role":"決鬥者","tags":["技術帶飛","上分陪玩"],"times":["20:00","21:00","22:00"],"voiceStyle":"乾脆俐落型，報點清楚、節奏明快，專注帶你贏下每一回合。","weekdays":[5,6,0]},{"accent":"#2DD4BF","agents":["Sova","Skye"],"headline":"氣氛組擔當，輸了也開心","hidden":false,"id":3,"intro":"鑽石先鋒，Sova 箭與 Skye 閃都給得很到位。陪玩主打娛樂氣氛，笑點不斷、絕不壓力隊友，適合想開心打遊戲、順便練配合的你。","isDemo":true,"name":"小魚","ordersCount":310,"photo":null,"pricePerHour":300,"rank":"鑽石 2","rating":5.0,"reviewCount":112,"role":"先鋒","tags":["娛樂搞笑","語音陪聊"],"times":["14:00","19:00","20:00"],"voiceStyle":"搞笑活潑型，梗多反應快，整場語音都是笑聲。","weekdays":[1,3,5,6]},{"accent":"#9B6DFF","agents":["Omen","Viper"],"headline":"邊打邊指揮，順便學思路","hidden":false,"id":4,"intro":"輻能戰魂控場者，Omen 與 Viper 煙牆時機精準。陪玩時會邊打邊指揮戰術，帶你用職業隊的思路贏回合，打完還能學到觀念。","isDemo":true,"name":"夜梟","ordersCount":150,"photo":null,"pricePerHour":600,"rank":"輻能戰魂","rating":4.9,"reviewCount":58,"role":"控場者","tags":["技術帶飛","戰術指揮"],"times":["21:00","22:00","23:00"],"voiceStyle":"沉穩指揮型，冷靜報點、戰術清晰，像有個隊長在你耳邊。","weekdays":[2,4,6]}],"updatedAt":"2026-12-12"}
+{
+  "companions": [
+    {
+      "accent": "#FF8FB5",
+      "agents": [
+        "Sage",
+        "Killjoy"
+      ],
+      "headline": "聲音甜、脾氣好，陪你輕鬆打",
+      "hidden": false,
+      "id": 1,
+      "intro": "超凡入聖守衛，主玩 Sage 與 Killjoy，守點穩、補血快。陪玩節奏輕鬆不施壓，輸了陪你笑、贏了陪你歡呼，適合下班想放鬆打幾場的你。",
+      "isDemo": true,
+      "name": "桃桃",
+      "ordersCount": 240,
+      "photo": null,
+      "pricePerHour": 350,
+      "rank": "超凡入聖 2",
+      "rating": 4.9,
+      "reviewCount": 86,
+      "role": "守衛",
+      "tags": [
+        "語音陪聊",
+        "娛樂陪玩"
+      ],
+      "times": [
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00"
+      ],
+      "voiceStyle": "甜美溫柔型，語音陪聊不冷場，會主動找話題也會安靜陪你專心打。",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        0
+      ],
+      "experienceYears": 2,
+      "playTypes": [
+        "casual"
+      ]
+    },
+    {
+      "accent": "#FF4655",
+      "agents": [
+        "Jett",
+        "Raze"
+      ],
+      "headline": "槍法硬，帶你穩定上分",
+      "hidden": false,
+      "id": 2,
+      "intro": "神話 3 決鬥者，Jett 與 Raze 進點果斷、對槍穩定。陪玩以帶飛上分為主，會配合你的打法補位，關鍵回合主動扛起火力。",
+      "isDemo": true,
+      "name": "阿曜",
+      "ordersCount": 180,
+      "photo": null,
+      "pricePerHour": 500,
+      "rank": "神話 3",
+      "rating": 4.8,
+      "reviewCount": 64,
+      "role": "決鬥者",
+      "tags": [
+        "技術帶飛",
+        "上分陪玩"
+      ],
+      "times": [
+        "20:00",
+        "21:00",
+        "22:00"
+      ],
+      "voiceStyle": "乾脆俐落型，報點清楚、節奏明快，專注帶你贏下每一回合。",
+      "weekdays": [
+        5,
+        6,
+        0
+      ],
+      "experienceYears": 3,
+      "playTypes": [
+        "ranked",
+        "casual"
+      ]
+    },
+    {
+      "accent": "#2DD4BF",
+      "agents": [
+        "Sova",
+        "Skye"
+      ],
+      "headline": "氣氛組擔當，輸了也開心",
+      "hidden": false,
+      "id": 3,
+      "intro": "鑽石先鋒，Sova 箭與 Skye 閃都給得很到位。陪玩主打娛樂氣氛，笑點不斷、絕不壓力隊友，適合想開心打遊戲、順便練配合的你。",
+      "isDemo": true,
+      "name": "小魚",
+      "ordersCount": 310,
+      "photo": null,
+      "pricePerHour": 300,
+      "rank": "鑽石 2",
+      "rating": 5.0,
+      "reviewCount": 112,
+      "role": "先鋒",
+      "tags": [
+        "娛樂搞笑",
+        "語音陪聊"
+      ],
+      "times": [
+        "14:00",
+        "19:00",
+        "20:00"
+      ],
+      "voiceStyle": "搞笑活潑型，梗多反應快，整場語音都是笑聲。",
+      "weekdays": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "experienceYears": 2,
+      "playTypes": [
+        "casual"
+      ]
+    },
+    {
+      "accent": "#9B6DFF",
+      "agents": [
+        "Omen",
+        "Viper"
+      ],
+      "headline": "邊打邊指揮，順便學思路",
+      "hidden": false,
+      "id": 4,
+      "intro": "輻能戰魂控場者，Omen 與 Viper 煙牆時機精準。陪玩時會邊打邊指揮戰術，帶你用職業隊的思路贏回合，打完還能學到觀念。",
+      "isDemo": true,
+      "name": "夜梟",
+      "ordersCount": 150,
+      "photo": null,
+      "pricePerHour": 600,
+      "rank": "輻能戰魂",
+      "rating": 4.9,
+      "reviewCount": 58,
+      "role": "控場者",
+      "tags": [
+        "技術帶飛",
+        "戰術指揮"
+      ],
+      "times": [
+        "21:00",
+        "22:00",
+        "23:00"
+      ],
+      "voiceStyle": "沉穩指揮型，冷靜報點、戰術清晰，像有個隊長在你耳邊。",
+      "weekdays": [
+        2,
+        4,
+        6
+      ],
+      "experienceYears": 4,
+      "playTypes": [
+        "ranked",
+        "casual"
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-12"
+}
