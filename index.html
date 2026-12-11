@@ -731,6 +731,7 @@ if (state.currentKind === "companion") {
 var hours = +document.getElementById("f-hours").value || 1;
 return {
 serviceType: "companion",
+companionId: t.id,
 companion: t.name,
 mode: document.getElementById("f-course").value,
 hours: hours,
@@ -746,6 +747,7 @@ website: document.getElementById("f-website").value
 }
 return {
 serviceType: "teaching",
+teacherId: t.id,
 teacher: t.name,
 courseType: document.getElementById("f-course").value,
 date: document.getElementById("f-date").value,
