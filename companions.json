@@ -100,7 +100,7 @@
       "photo": null,
       "pricePerHour": 300,
       "rank": "鑽石 2",
-      "rating": 5.0,
+      "rating": 5,
       "reviewCount": 112,
       "role": "先鋒",
       "tags": [
@@ -131,7 +131,7 @@
         "Viper"
       ],
       "headline": "邊打邊指揮，順便學思路",
-      "hidden": false,
+      "hidden": true,
       "id": 4,
       "intro": "輻能戰魂控場者，Omen 與 Viper 煙牆時機精準。陪玩時會邊打邊指揮戰術，帶你用職業隊的思路贏回合，打完還能學到觀念。",
       "isDemo": true,
