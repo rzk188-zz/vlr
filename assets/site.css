@@ -324,6 +324,8 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
 }
 
 /* ===== 多頁共用 ===== */
+.nav-cta.discord{background:#5865F2;display:inline-flex;align-items:center;gap:7px}
+.nav-cta.discord:hover{background:#4752c4}
 .page-hero{background:radial-gradient(560px 560px at 100% 100%,rgba(255,70,85,.28),transparent 70%),var(--navy);color:var(--paper);padding:44px 0 40px}
 .page-hero h1{font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:900;line-height:1.2;margin:8px 0 10px}
 .page-hero .desc{color:#c3ccd3;max-width:40em}
