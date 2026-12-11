@@ -94,7 +94,7 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
 
 <div id="auth-view" class="wrap" style="max-width:640px">
   <h1>特戰英豪<span>教學</span> 後臺編輯器</h1>
-  <p class="sub">編輯教師、網站文字與預約設定，按「發布到網站」直接更新 GitHub Pages 網站。</p>
+  <p class="sub">編輯教師、陪玩師、網站文字與預約設定，按「發布到網站」直接更新 GitHub Pages 網站。</p>
   <div class="card">
     <h2>連接 GitHub</h2>
     <p style="font-size:14px;color:#c7d3e2">第一次使用請先建立一組只給這個網站用的存取權杖（Token）：</p>
@@ -135,6 +135,7 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
     <p class="commit-info" id="commit-info" style="margin-top:14px"></p>
     <div class="tabs">
       <button type="button" class="tab active" data-tab="teachers">教師編輯</button>
+      <button type="button" class="tab" data-tab="companions">陪玩師編輯</button>
       <button type="button" class="tab" data-tab="site">網站文字</button>
       <button type="button" class="tab" data-tab="config">預約設定</button>
     </div>
@@ -148,6 +149,19 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
         <div class="card" id="teacher-form-card">
           <h2 id="teacher-form-title">教師資料</h2>
           <div id="teacher-form"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-companions">
+      <div class="tlayout">
+        <div>
+          <div class="tlist" id="companion-list"></div>
+          <button type="button" class="btn" id="add-companion" style="margin-top:12px;width:100%">＋ 新增陪玩師</button>
+        </div>
+        <div class="card" id="companion-form-card">
+          <h2 id="companion-form-title">陪玩師資料</h2>
+          <div id="companion-form"></div>
         </div>
       </div>
     </div>
@@ -167,6 +181,15 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
         <input type="text" id="s-demoBanner">
         <label for="s-footerNote">頁尾文字</label>
         <input type="text" id="s-footerNote">
+      </div>
+      <div class="card">
+        <h2>陪玩區塊文字</h2>
+        <label for="s-compEyebrow">陪玩區塊上方小字（英文 eyebrow）</label>
+        <input type="text" id="s-compEyebrow">
+        <label for="s-compTitle">陪玩區塊標題</label>
+        <input type="text" id="s-compTitle">
+        <label for="s-compSubtitle">陪玩區塊副標題</label>
+        <textarea id="s-compSubtitle"></textarea>
       </div>
       <div class="card">
         <h2>會練到的六件事</h2>
@@ -218,7 +241,7 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:5px;paddin
 
 <div id="del-modal" style="display:none;position:fixed;inset:0;background:rgba(5,10,18,.72);z-index:60;align-items:center;justify-content:center;padding:16px">
   <div style="background:#14202f;border:1px solid #2b3d55;border-radius:10px;max-width:420px;width:100%;padding:22px;color:#eef3f8">
-    <h3 style="margin:0 0 8px;font-size:18px">移除這位教師？</h3>
+    <h3 style="margin:0 0 8px;font-size:18px" id="del-modal-title">移除這位教師？</h3>
     <p id="del-modal-text" style="margin:0 0 16px;color:#b9c6d6;font-size:14px;line-height:1.6"></p>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button type="button" class="btn" id="del-choice-hide">隱藏這位教師（網站不顯示，之後可隨時恢復）</button>
@@ -371,10 +394,13 @@ var state = {
   token: "",
   files: {},        // path -> {sha}
   teachers: [],
+  companions: [],
   site: null,
   config: { relayUrl: "" },
   selectedId: null,
+  selectedCompanionId: null,
   pendingPhotos: {}, // teacherId -> {dataUrl, base64}
+  pendingCompanionPhotos: {}, // companionId -> {dataUrl, base64}
   snapshots: {}      // section -> serialized string
 };
 
@@ -387,15 +413,17 @@ function esc(s) {
 function fetchFn(url, opts) { return fetch(url, opts); }
 
 function serializeTeachers() { return JSON.stringify(state.teachers) + "|" + JSON.stringify(Object.keys(state.pendingPhotos).sort()); }
+function serializeCompanions() { return JSON.stringify(state.companions) + "|" + JSON.stringify(Object.keys(state.pendingCompanionPhotos).sort()); }
 function serializeSite() { return JSON.stringify(state.site); }
 function serializeConfig() { return JSON.stringify(state.config); }
 function takeSnapshots() {
-  state.snapshots = { teachers: serializeTeachers(), site: serializeSite(), config: serializeConfig() };
+  state.snapshots = { teachers: serializeTeachers(), companions: serializeCompanions(), site: serializeSite(), config: serializeConfig() };
   updateDirty();
 }
 function dirtySections() {
   var d = [];
   if (serializeTeachers() !== state.snapshots.teachers) d.push("teachers");
+  if (serializeCompanions() !== state.snapshots.companions) d.push("companions");
   if (serializeSite() !== state.snapshots.site) d.push("site");
   if (serializeConfig() !== state.snapshots.config) d.push("config");
   return d;
@@ -406,7 +434,7 @@ function updateDirty() {
   $("publish-btn").disabled = !d.length;
   if (d.length) setPubStatus("有未發布的變更（" + d.map(sectionName).join("、") + "），按「發布到網站」生效。", "");
 }
-function sectionName(s) { return { teachers: "教師", site: "網站文字", config: "預約設定" }[s] || s; }
+function sectionName(s) { return { teachers: "教師", companions: "陪玩師", site: "網站文字", config: "預約設定" }[s] || s; }
 function setPubStatus(html, cls) {
   $("pub-status").innerHTML = cls ? '<span class="' + cls + '">' + html + "</span>" : html;
 }
@@ -470,19 +498,28 @@ function loadAll() {
   Promise.all([
     ghGetFile(fetchFn, state.token, "teachers.json"),
     ghGetFile(fetchFn, state.token, "site.json"),
-    ghGetFile(fetchFn, state.token, "config.json")
+    ghGetFile(fetchFn, state.token, "config.json"),
+    ghGetFile(fetchFn, state.token, "companions.json").catch(function () { return { sha: null, text: "{\"companions\":[]}" }; })
   ]).then(function (res) {
     state.files["teachers.json"] = { sha: res[0].sha };
     state.files["site.json"] = { sha: res[1].sha };
     state.files["config.json"] = { sha: res[2].sha };
+    state.files["companions.json"] = { sha: res[3].sha };
     var tdata = JSON.parse(res[0].text);
     state.teachers = tdata.teachers || [];
+    var cdata = {};
+    try { cdata = JSON.parse(res[3].text); } catch (e) { cdata = {}; }
+    state.companions = (cdata && cdata.companions) || [];
     state.site = JSON.parse(res[1].text);
     state.config = JSON.parse(res[2].text);
     state.pendingPhotos = {};
+    state.pendingCompanionPhotos = {};
     state.selectedId = state.teachers.length ? state.teachers[0].id : null;
+    state.selectedCompanionId = state.companions.length ? state.companions[0].id : null;
     renderTeacherList();
     renderTeacherForm();
+    renderCompanionList();
+    renderCompanionForm();
     renderSiteEditor();
     $("cfg-relay").value = state.config.relayUrl || "";
     takeSnapshots();
@@ -573,30 +610,48 @@ $("teacher-list").addEventListener("click", function (ev) {
   }
 });
 var delChoiceId = null;
-function showDeleteChoice(id) {
-  var t = state.teachers.filter(function (x) { return x.id === id; })[0];
+var delChoiceKind = "teacher";
+function showDeleteChoice(id, kind) {
+  kind = kind || "teacher";
+  var list = kind === "companion" ? state.companions : state.teachers;
+  var t = list.filter(function (x) { return x.id === id; })[0];
   if (!t) return;
   delChoiceId = id;
-  $("del-modal-text").textContent = "「" + t.name + "」要怎麼處理？隱藏後網站上看不到這位教師、也無法預約，但資料還在，之後按「顯示」就能恢復；永久刪除則整筆移除。兩種都要按「發布到網站」才生效。";
+  delChoiceKind = kind;
+  var label = kind === "companion" ? "陪玩師" : "教師";
+  $("del-modal-title").textContent = "移除這位" + label + "？";
+  $("del-choice-hide").textContent = "隱藏這位" + label + "（網站不顯示，之後可隨時恢復）";
+  $("del-modal-text").textContent = "「" + t.name + "」要怎麼處理？隱藏後網站上看不到這位" + label + "、也無法預約，但資料還在，之後按「顯示」就能恢復；永久刪除則整筆移除。兩種都要按「發布到網站」才生效。";
   $("del-modal").style.display = "flex";
 }
 function closeDeleteChoice() { delChoiceId = null; $("del-modal").style.display = "none"; }
 $("del-choice-cancel").addEventListener("click", closeDeleteChoice);
 $("del-choice-hide").addEventListener("click", function () {
-  var t = state.teachers.filter(function (x) { return x.id === delChoiceId; })[0];
+  var list = delChoiceKind === "companion" ? state.companions : state.teachers;
+  var t = list.filter(function (x) { return x.id === delChoiceId; })[0];
   if (t) t.hidden = true;
+  var kind = delChoiceKind;
   closeDeleteChoice();
-  renderTeacherList(); renderTeacherForm(); updateDirty();
+  if (kind === "companion") { renderCompanionList(); renderCompanionForm(); } else { renderTeacherList(); renderTeacherForm(); }
+  updateDirty();
 });
 $("del-choice-delete").addEventListener("click", function () {
-  var idx = state.teachers.findIndex(function (x) { return x.id === delChoiceId; });
+  var kind = delChoiceKind;
+  var list = kind === "companion" ? state.companions : state.teachers;
+  var idx = list.findIndex(function (x) { return x.id === delChoiceId; });
   if (idx === -1) { closeDeleteChoice(); return; }
   var id = delChoiceId;
-  state.teachers.splice(idx, 1);
-  delete state.pendingPhotos[id];
-  if (state.selectedId === id) state.selectedId = state.teachers.length ? state.teachers[0].id : null;
+  list.splice(idx, 1);
+  if (kind === "companion") {
+    delete state.pendingCompanionPhotos[id];
+    if (state.selectedCompanionId === id) state.selectedCompanionId = state.companions.length ? state.companions[0].id : null;
+  } else {
+    delete state.pendingPhotos[id];
+    if (state.selectedId === id) state.selectedId = state.teachers.length ? state.teachers[0].id : null;
+  }
   closeDeleteChoice();
-  renderTeacherList(); renderTeacherForm(); updateDirty();
+  if (kind === "companion") { renderCompanionList(); renderCompanionForm(); } else { renderTeacherList(); renderTeacherForm(); }
+  updateDirty();
 });
 $("add-teacher").addEventListener("click", function () {
   var t = blankTeacher();
@@ -759,6 +814,187 @@ function downscaleImage(file, done) {
 </script>
 <script>
 "use strict";
+/* ---------- companions editor ---------- */
+function currentCompanion() {
+  return state.companions.filter(function (t) { return t.id === state.selectedCompanionId; })[0] || null;
+}
+function nextCompanionId() {
+  return state.companions.reduce(function (m, t) { return Math.max(m, t.id || 0); }, 0) + 1;
+}
+function blankCompanion() {
+  return { id: nextCompanionId(), name: "新陪玩師", rank: "鑽石", role: "決鬥者", agents: [], tags: [], rating: 5, reviewCount: 0, ordersCount: 0, pricePerHour: 300, weekdays: [6], times: ["20:00"], headline: "", intro: "", voiceStyle: "", accent: "#ff8fb5", photo: null, isDemo: false, hidden: false };
+}
+function renderCompanionList() {
+  var el = $("companion-list");
+  el.innerHTML = state.companions.map(function (t, i) {
+    return '<div class="titem' + (t.id === state.selectedCompanionId ? " active" : "") + (t.hidden ? " hidden-item" : "") + '" data-id="' + t.id + '">' +
+      '<div class="nm">' + esc(t.name) + (t.isDemo ? ' <span style="color:var(--gold);font-size:12px">示範</span>' : "") + (t.hidden ? ' <span style="color:#ffb3ba;font-size:12px">已隱藏</span>' : "") + "</div>" +
+      '<div class="mt">' + esc(t.rank) + " · " + esc(t.role) + " · NT$" + esc(t.pricePerHour) + " / 小時" + (state.pendingCompanionPhotos[t.id] ? " · 照片待上傳" : "") + "</div>" +
+      '<div class="ops">' +
+      '<button type="button" class="op" data-cop="up" data-id="' + t.id + '"' + (i === 0 ? " disabled" : "") + ">↑ 上移</button>" +
+      '<button type="button" class="op" data-cop="down" data-id="' + t.id + '"' + (i === state.companions.length - 1 ? " disabled" : "") + ">↓ 下移</button>" +
+      '<button type="button" class="op" data-cop="dup" data-id="' + t.id + '">複製</button>' +
+      '<button type="button" class="op" data-cop="hide" data-id="' + t.id + '">' + (t.hidden ? "顯示" : "隱藏") + "</button>" +
+      '<button type="button" class="op del" data-cop="del" data-id="' + t.id + '">刪除</button>' +
+      "</div></div>";
+  }).join("") || '<div class="titem">尚無陪玩師，按下方新增。</div>';
+}
+$("companion-list").addEventListener("click", function (ev) {
+  var opBtn = ev.target.closest("[data-cop]");
+  var item = ev.target.closest(".titem[data-id]");
+  if (opBtn) {
+    ev.stopPropagation();
+    var id = +opBtn.getAttribute("data-id"), op = opBtn.getAttribute("data-cop");
+    var idx = state.companions.findIndex(function (t) { return t.id === id; });
+    if (idx === -1) return;
+    if (op === "up" && idx > 0) { var a = state.companions[idx - 1]; state.companions[idx - 1] = state.companions[idx]; state.companions[idx] = a; }
+    if (op === "down" && idx < state.companions.length - 1) { var b = state.companions[idx + 1]; state.companions[idx + 1] = state.companions[idx]; state.companions[idx] = b; }
+    if (op === "dup") {
+      var copy = JSON.parse(JSON.stringify(state.companions[idx]));
+      copy.id = nextCompanionId(); copy.name = copy.name + "（複製）";
+      state.companions.splice(idx + 1, 0, copy);
+      state.selectedCompanionId = copy.id;
+    }
+    if (op === "hide") {
+      state.companions[idx].hidden = !state.companions[idx].hidden;
+    }
+    if (op === "del") {
+      showDeleteChoice(id, "companion");
+      return;
+    }
+    renderCompanionList(); renderCompanionForm(); updateDirty();
+    return;
+  }
+  if (item) {
+    state.selectedCompanionId = +item.getAttribute("data-id");
+    renderCompanionList(); renderCompanionForm();
+  }
+});
+$("add-companion").addEventListener("click", function () {
+  var t = blankCompanion();
+  state.companions.push(t);
+  state.selectedCompanionId = t.id;
+  renderCompanionList(); renderCompanionForm(); updateDirty();
+});
+function companionPhotoPreviewHTML(t) {
+  var pending = state.pendingCompanionPhotos[t.id];
+  var src = pending ? pending.dataUrl : t.photo;
+  if (src) return '<img class="photo-prev" src="' + esc(src) + '" alt="陪玩師照片預覽">';
+  var first = esc((t.name || "?").trim().charAt(0));
+  return '<div class="photo-ph" style="background:' + esc(t.accent || "#24344d") + '">' + first + "</div>";
+}
+function renderCompanionForm() {
+  var t = currentCompanion();
+  var wrap = $("companion-form");
+  if (!t) { wrap.innerHTML = "<p class=\"sub\">請先新增一位陪玩師。</p>"; $("companion-form-title").textContent = "陪玩師資料"; return; }
+  $("companion-form-title").textContent = "編輯：" + t.name;
+  var rk = parseRank(t.rank);
+  var rankOptions = RANK_ORDER.map(function (r) {
+    return '<option value="' + r + '"' + (r === rk.base ? " selected" : "") + ">" + r + "</option>";
+  }).join("");
+  var roleOptions = ROLES.map(function (r) {
+    return '<option value="' + r + '"' + (r === t.role ? " selected" : "") + ">" + r + "</option>";
+  }).join("");
+  var weekdayChecks = WEEK_LABELS.map(function (w, i) {
+    return '<label><input type="checkbox" data-cwd="' + i + '"' + (t.weekdays.indexOf(i) !== -1 ? " checked" : "") + "> " + w + "</label>";
+  }).join("");
+  var accentHex = /^#[0-9a-fA-F]{6}$/.test(t.accent || "") ? t.accent : "#ff8fb5";
+  wrap.innerHTML =
+    '<div class="row"><div><label>姓名</label><input type="text" data-cf="name" value="' + esc(t.name) + '"></div>' +
+    '<div><label>角色</label><select data-cf="role">' + roleOptions + "</select></div></div>" +
+    '<label>顯示狀態</label><select id="cf-hidden"><option value="show"' + (!t.hidden ? " selected" : "") + '>顯示中（網站上看得到、可預約）</option><option value="hide"' + (t.hidden ? " selected" : "") + ">已隱藏（網站不顯示、不可預約）</option></select>" +
+    '<div class="row"><div><label>牌位</label><select id="cf-rank-base">' + rankOptions + '</select></div>' +
+    '<div><label>牌位後綴（例如： 3）</label><input type="text" id="cf-rank-suffix" value="' + esc(rk.suffix) + '"></div></div>' +
+    '<label>一句話標題</label><input type="text" data-cf="headline" value="' + esc(t.headline) + '">' +
+    '<div class="row"><div><label>主玩特務（逗號分隔）</label><input type="text" data-cf="agents" value="' + esc(t.agents.join(", ")) + '"></div>' +
+    '<div><label>陪玩標籤（逗號分隔）</label><input type="text" data-cf="tags" value="' + esc((t.tags || []).join(", ")) + '"></div></div>' +
+    '<div class="row3"><div><label>評分（0–5）</label><input type="number" step="0.1" min="0" max="5" data-cf="rating" value="' + esc(t.rating) + '"></div>' +
+    '<div><label>評價數</label><input type="number" min="0" data-cf="reviewCount" value="' + esc(t.reviewCount) + '"></div>' +
+    '<div><label>接單數</label><input type="number" min="0" data-cf="ordersCount" value="' + esc(t.ordersCount) + '"></div></div>' +
+    '<label>陪玩價格（NT$/小時）</label><input type="number" min="0" data-cf="pricePerHour" value="' + esc(t.pricePerHour) + '">' +
+    '<label>可陪玩星期</label><div class="checks">' + weekdayChecks + "</div>" +
+    '<label>可陪玩時段（逗號分隔，HH:MM）</label><input type="text" data-cf="times" value="' + esc(t.times.join(", ")) + '">' +
+    '<label>陪玩師介紹</label><textarea data-cf="intro">' + esc(t.intro) + "</textarea>" +
+    '<label>陪玩風格（一句話）</label><textarea data-cf="voiceStyle">' + esc(t.voiceStyle) + "</textarea>" +
+    '<div class="row"><div><label>代表色</label><input type="color" id="cf-accent" value="' + accentHex + '"> <input type="text" data-cf="accent" value="' + esc(t.accent) + '" style="width:110px;display:inline-block"></div>' +
+    '<div><label>示範陪玩師</label><div class="checks"><label><input type="checkbox" data-cf="isDemo"' + (t.isDemo ? " checked" : "") + "> 標示為示範</label></div></div></div>" +
+    "<h3>陪玩師照片</h3>" +
+    '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div id="cf-photo-prev">' + companionPhotoPreviewHTML(t) + "</div>" +
+    '<div style="flex:1;min-width:220px"><label>上傳照片（自動縮小至寬 900px）</label><input type="file" id="cf-photo-file" accept="image/*">' +
+    '<label>或填照片網址／路徑</label><input type="text" data-cf="photo" value="' + esc(t.photo || "") + '" placeholder="https://… 或 assets/companion-1.jpg">' +
+    '<div style="margin-top:10px"><button type="button" class="btn ghost small" id="cf-photo-clear">清除照片</button></div>' +
+    '<p class="sub" id="cf-photo-note">' + (state.pendingCompanionPhotos[t.id] ? "已選擇新照片，發布時會上傳到 GitHub。" : "") + "</p></div></div>";
+  bindCompanionForm(t);
+}
+function bindCompanionForm(t) {
+  var wrap = $("companion-form");
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-cf]"), function (input) {
+    input.addEventListener("input", function () {
+      var f = input.getAttribute("data-cf");
+      if (f === "agents" || f === "tags" || f === "times") t[f] = splitList(input.value);
+      else if (f === "rating") t[f] = parseFloat(input.value) || 0;
+      else if (f === "reviewCount" || f === "ordersCount" || f === "pricePerHour") t[f] = parseInt(input.value, 10) || 0;
+      else if (f === "isDemo") t[f] = input.checked;
+      else if (f === "photo") { t[f] = input.value.trim() || null; delete state.pendingCompanionPhotos[t.id]; refreshCompanionPhotoPreview(t); }
+      else if (f === "accent") { t[f] = input.value; var c = $("cf-accent"); if (c && /^#[0-9a-fA-F]{6}$/.test(input.value)) c.value = input.value; }
+      else t[f] = input.value;
+      if (f === "name") $("companion-form-title").textContent = "編輯：" + t.name;
+      renderCompanionList(); updateDirty();
+    });
+  });
+  function syncRank() {
+    t.rank = composeRank($("cf-rank-base").value, $("cf-rank-suffix").value);
+    renderCompanionList(); updateDirty();
+  }
+  $("cf-hidden").addEventListener("change", function () {
+    t.hidden = $("cf-hidden").value === "hide";
+    renderCompanionList(); updateDirty();
+  });
+  $("cf-rank-base").addEventListener("change", syncRank);
+  $("cf-rank-suffix").addEventListener("input", syncRank);
+  $("cf-accent").addEventListener("input", function () {
+    t.accent = this.value;
+    var txt = wrap.querySelector('[data-cf="accent"]');
+    if (txt) txt.value = this.value;
+    refreshCompanionPhotoPreview(t); updateDirty();
+  });
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-cwd]"), function (cb) {
+    cb.addEventListener("change", function () {
+      var d = +cb.getAttribute("data-cwd");
+      var i = t.weekdays.indexOf(d);
+      if (cb.checked && i === -1) t.weekdays.push(d);
+      if (!cb.checked && i !== -1) t.weekdays.splice(i, 1);
+      t.weekdays.sort();
+      updateDirty();
+    });
+  });
+  $("cf-photo-file").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    downscaleImage(file, function (dataUrl, base64) {
+      state.pendingCompanionPhotos[t.id] = { dataUrl: dataUrl, base64: base64 };
+      refreshCompanionPhotoPreview(t);
+      $("cf-photo-note").textContent = "已選擇新照片，發布時會上傳到 GitHub。";
+      renderCompanionList(); updateDirty();
+    });
+  });
+  $("cf-photo-clear").addEventListener("click", function () {
+    t.photo = null;
+    delete state.pendingCompanionPhotos[t.id];
+    var txt = wrap.querySelector('[data-cf="photo"]');
+    if (txt) txt.value = "";
+    refreshCompanionPhotoPreview(t);
+    $("cf-photo-note").textContent = "";
+    renderCompanionList(); updateDirty();
+  });
+}
+function refreshCompanionPhotoPreview(t) {
+  var el = $("cf-photo-prev");
+  if (el) el.innerHTML = companionPhotoPreviewHTML(t);
+}
+</script>
+<script>
+"use strict";
 /* ---------- site texts editor ---------- */
 function listRowHTML(listName, idx, fieldsHTML, total) {
   return '<div class="drow"><div class="grow">' + fieldsHTML + '</div><div class="ops">' +
@@ -807,6 +1043,10 @@ function renderSiteEditor() {
   $("s-heroImage").value = state.site.heroImage || "";
   $("s-demoBanner").value = state.site.demoBanner || "";
   $("s-footerNote").value = state.site.footerNote || "";
+  if (!state.site.companions || typeof state.site.companions !== "object") state.site.companions = { eyebrow: "COMPANION PLAY", title: "陪玩服務", subtitle: "" };
+  $("s-compEyebrow").value = state.site.companions.eyebrow || "";
+  $("s-compTitle").value = state.site.companions.title || "";
+  $("s-compSubtitle").value = state.site.companions.subtitle || "";
   $("c-one-title").value = state.site.courses.oneOnOne.title || "";
   $("c-one-desc").value = state.site.courses.oneOnOne.desc || "";
   $("c-one-img").value = ci.oneOnOne || "";
@@ -817,6 +1057,12 @@ function renderSiteEditor() {
 }
 [["s-heroEyebrow", "heroEyebrow"], ["s-heroTitle", "heroTitle"], ["s-heroSubtitle", "heroSubtitle"], ["s-heroImage", "heroImage"], ["s-demoBanner", "demoBanner"], ["s-footerNote", "footerNote"]].forEach(function (pair) {
   $(pair[0]).addEventListener("input", function () { state.site[pair[1]] = this.value; updateDirty(); });
+});
+[["s-compEyebrow", "eyebrow"], ["s-compTitle", "title"], ["s-compSubtitle", "subtitle"]].forEach(function (pair) {
+  $(pair[0]).addEventListener("input", function () {
+    if (!state.site.companions || typeof state.site.companions !== "object") state.site.companions = { eyebrow: "", title: "", subtitle: "" };
+    state.site.companions[pair[1]] = this.value; updateDirty();
+  });
 });
 [["c-one-img", "oneOnOne"], ["c-vod-img", "vod"]].forEach(function (pair) {
   $(pair[0]).addEventListener("input", function () {
@@ -870,6 +1116,15 @@ function validateTeachers() {
   }
   return "";
 }
+function validateCompanions() {
+  for (var i = 0; i < state.companions.length; i++) {
+    var t = state.companions[i];
+    if (!String(t.name || "").trim()) return "第 " + (i + 1) + " 位陪玩師姓名不可空白。";
+    if (!(t.pricePerHour >= 0)) return "陪玩師「" + t.name + "」的價格不正確。";
+    if (!t.weekdays.length) return "陪玩師「" + t.name + "」至少要選一個可陪玩星期。";
+  }
+  return "";
+}
 window.addEventListener("error", function (ev) {
   try { setPubStatus("發生錯誤：" + esc(ev.message || "未知錯誤") + "。請重新整理頁面後再試；若一直發生，請截圖這行訊息給助理。", "err"); } catch (e) {}
 });
@@ -905,6 +1160,10 @@ function doPublish() {
   if (dirty.indexOf("teachers") !== -1) {
     var err = validateTeachers();
     if (err) { setPubStatus(esc(err), "err"); return; }
+  }
+  if (dirty.indexOf("companions") !== -1) {
+    var cerr = validateCompanions();
+    if (cerr) { setPubStatus(esc(cerr), "err"); return; }
   }
   var btn = $("publish-btn");
   btn.disabled = true;
@@ -946,6 +1205,35 @@ function doPublish() {
       }).catch(function (e) { hadError = true; log("照片上傳失敗：" + esc(e.message || e), "err"); });
     });
   }
+  if (dirty.indexOf("companions") !== -1) {
+    chain = chain.then(function () {
+      var uploads = Object.keys(state.pendingCompanionPhotos);
+      var up = Promise.resolve();
+      uploads.forEach(function (tid) {
+        up = up.then(function () {
+          var t = state.companions.filter(function (x) { return String(x.id) === String(tid); })[0];
+          if (!t) return;
+          var path = "assets/companion-" + t.id + "-" + Date.now() + ".jpg";
+          log("上傳照片：" + esc(t.name) + "…");
+          return ghPutBinary(fetchFn, state.token, path, state.pendingCompanionPhotos[tid].base64, "Upload companion photo via admin").then(function () {
+            t.photo = path;
+            delete state.pendingCompanionPhotos[tid];
+            log("照片已上傳：" + esc(t.name), "ok");
+          });
+        });
+      });
+      return up.then(function () {
+        var content = JSON.stringify({ companions: state.companions, updatedAt: todayISO() }, null, 2);
+        log("發布陪玩師資料…");
+        return publishOne(fetchFn, state.token, { path: "companions.json", contentStr: content, sha: state.files["companions.json"].sha, message: "Update site content via admin" })
+          .then(function (res) {
+            if (res.ok) { state.files["companions.json"].sha = res.sha; state.snapshots.companions = serializeCompanions(); log("陪玩師資料已發布 ✓", "ok"); }
+            else if (res.conflict) { hadConflict = true; if (res.newSha) state.files["companions.json"].sha = res.newSha; log("陪玩師資料與 GitHub 上的版本衝突（可能剛被其他方式更新）。已重新載入最新版本編號，請再按一次「發布到網站」。", "warn"); }
+            else { hadError = true; log("陪玩師資料發布失敗：" + esc(res.error || ""), "err"); }
+          });
+      }).catch(function (e) { hadError = true; log("照片上傳失敗：" + esc(e.message || e), "err"); });
+    });
+  }
   if (dirty.indexOf("site") !== -1) {
     chain = chain.then(function () {
       log("發布網站文字…");
@@ -972,6 +1260,8 @@ function doPublish() {
     btn.textContent = "發布到網站";
     renderTeacherList();
     renderTeacherForm();
+    renderCompanionList();
+    renderCompanionForm();
     updateDirty();
     loadCommitInfo();
     if (!hadConflict && !hadError && !dirtySections().length) {
