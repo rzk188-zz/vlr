@@ -1041,10 +1041,52 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .skills-sec,.steps-sec{position:relative;overflow:hidden}
 .skills-sec::before,.steps-sec::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,70,85,.06) 50%,transparent 58%);background-size:250% 100%;animation:fxScan 9s linear infinite;pointer-events:none}
 @keyframes fxScan{to{background-position:-250% 0}}
+/* ===== 特效第二波 ===== */
+section{scroll-margin-top:76px}
+.fx-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),#ff8a94);z-index:70;width:0;box-shadow:0 0 10px rgba(255,70,85,.6)}
+/* hero 進場 */
+.hero-eyebrow,.hero h1,.hero .desc,.hero .seg,.hero-stats,.hero-img{animation:fxHeroIn .8s cubic-bezier(.22,.9,.3,1) both}
+.hero h1{animation-delay:.08s}.hero .desc{animation-delay:.18s}.hero .seg{animation-delay:.28s}.hero-stats{animation-delay:.38s}.hero-img{animation-delay:.22s}
+@keyframes fxHeroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* hero 粒子與準心 */
+.fx-particles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fx-cross{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;transition:opacity .25s}
+.fx-cross::before,.fx-cross::after{content:"";position:absolute;background:rgba(255,70,85,.85)}
+.fx-cross::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+.fx-cross::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+.fx-cross i{position:absolute;inset:9px;border:2px solid rgba(255,70,85,.55);border-radius:50%}
+/* 卡片進場與炫光 */
+.tcard{animation:fxCardIn .45s cubic-bezier(.22,.9,.3,1) both}
+.tcard:nth-child(2){animation-delay:.05s}.tcard:nth-child(3){animation-delay:.1s}
+.tcard:nth-child(4){animation-delay:.15s}.tcard:nth-child(5){animation-delay:.2s}.tcard:nth-child(6){animation-delay:.25s}
+@keyframes fxCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.tcard::after{content:"";position:absolute;inset:0;background:radial-gradient(320px 320px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.tcard:hover::after{opacity:1}
+.tcard{position:relative}
+.badge-rank{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.tcard:hover .badge-rank{transform:scale(1.12) rotate(-2deg)}
+/* 課程卡選中呼吸光 */
+.course[aria-pressed="true"]{animation:fxGlow 2.2s ease-in-out infinite}
+@keyframes fxGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,70,85,.0)}50%{box-shadow:0 0 22px 2px rgba(255,70,85,.28)}}
+/* 價格跳動 */
+.fx-pop{animation:fxPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fxPop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+/* chip 漣漪 */
+.chip{position:relative;overflow:hidden}
+.fx-ripple{position:absolute;border-radius:50%;background:rgba(255,70,85,.35);transform:scale(0);animation:fxRipple .55s ease-out forwards;pointer-events:none}
+@keyframes fxRipple{to{transform:scale(2.6);opacity:0}}
+/* 第二條跑馬燈（深藍反向） */
+.fx-marquee.rev{background:var(--navy);transform:rotate(.6deg) scale(1.02);box-shadow:none}
+.fx-marquee.rev .fx-track{animation-direction:reverse}
+.fx-marquee.rev span{color:#ffb3ba}
+/* 斜紋裝飾 */
+.fx-slashes{position:absolute;right:-30px;top:24px;width:180px;height:90px;background:repeating-linear-gradient(115deg,rgba(255,70,85,.16) 0 10px,transparent 10px 26px);pointer-events:none;animation:fxSlash 6s ease-in-out infinite alternate}
+@keyframes fxSlash{from{transform:translateX(0)}to{transform:translateX(-16px)}}
 @media (prefers-reduced-motion:reduce){
   .fx-reveal{opacity:1;transform:none;transition:none}
   .fx-marquee .fx-track,.hero::before,.hero h1 span,.skills-sec::before,.steps-sec::before{animation:none}
   .tcard,.course,.skill,.portrait img,.course .cimg img{transition:none}
+  .hero-eyebrow,.hero h1,.hero .desc,.hero .seg,.hero-stats,.hero-img,.tcard,.course[aria-pressed="true"],.fx-slashes{animation:none}
   html{scroll-behavior:auto}
 }
 </style>
@@ -1113,6 +1155,8 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
       var r = card.getBoundingClientRect();
       var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
       card.classList.add("fx-tilt");
+      card.style.setProperty("--gx", ((dx + .5) * 100) + "%");
+      card.style.setProperty("--gy", ((dy + .5) * 100) + "%");
       card.style.transform = "perspective(900px) rotateY(" + (dx * 5) + "deg) rotateX(" + (dy * -5) + "deg) translateY(-6px)";
     });
   }
@@ -1167,6 +1211,124 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
       ticking = false;
     });
   }, { passive: true });
+
+  /* ===== 第二波 ===== */
+  /* 捲動進度條 */
+  var bar = document.createElement("div");
+  bar.className = "fx-progress";
+  document.body.appendChild(bar);
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }, { passive: true });
+
+  /* 第二條跑馬燈（footer 前） */
+  var footer = document.querySelector("footer");
+  if (footer) {
+    var words2 = ["實戰覆盤", "瞄準訓練", "道具教學", "殘局處理", "溝通指揮", "段位衝分", "PLAY TOGETHER"];
+    var seg2 = words2.map(function (w) { return "<span>" + w + " ✦</span>"; }).join("");
+    var m2 = document.createElement("div");
+    m2.className = "fx-marquee rev";
+    m2.setAttribute("aria-hidden", "true");
+    m2.innerHTML = '<div class="fx-track">' + seg2 + seg2 + "</div>";
+    footer.before(m2);
+  }
+
+  /* hero 斜紋裝飾 */
+  if (hero) {
+    var slashes = document.createElement("div");
+    slashes.className = "fx-slashes";
+    slashes.setAttribute("aria-hidden", "true");
+    hero.appendChild(slashes);
+  }
+
+  /* hero 粒子 */
+  if (hero && !reduced) {
+    var canvas = document.createElement("canvas");
+    canvas.className = "fx-particles";
+    canvas.setAttribute("aria-hidden", "true");
+    hero.appendChild(canvas);
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (ctx) {
+      var parts = [], W = 0, H = 0, running = true;
+      function sizeCanvas() {
+        W = canvas.width = hero.clientWidth;
+        H = canvas.height = hero.clientHeight;
+      }
+      sizeCanvas();
+      window.addEventListener("resize", sizeCanvas);
+      for (var i = 0; i < 42; i++) {
+        parts.push({
+          x: Math.random() * 1200, y: Math.random() * 600,
+          r: Math.random() * 2 + .6, s: Math.random() * .5 + .15,
+          drift: Math.random() * .4 - .2, red: Math.random() < .55,
+          a: Math.random() * .5 + .2
+        });
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { running = en[0].isIntersecting; }).observe(hero);
+      }
+      (function tick() {
+        requestAnimationFrame(tick);
+        if (!running || !W) return;
+        ctx.clearRect(0, 0, W, H);
+        parts.forEach(function (p) {
+          p.y -= p.s; p.x += p.drift;
+          if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+          if (p.x < -4) p.x = W + 4; if (p.x > W + 4) p.x = -4;
+          ctx.beginPath();
+          ctx.arc(p.x % (W + 8), p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.red ? "rgba(255,70,85," + p.a + ")" : "rgba(236,232,225," + (p.a * .7) + ")";
+          ctx.fill();
+        });
+      })();
+    }
+  }
+
+  /* hero 準心跟隨 */
+  if (hero && !reduced && window.matchMedia("(pointer: fine)").matches) {
+    var cross = document.createElement("div");
+    cross.className = "fx-cross";
+    cross.setAttribute("aria-hidden", "true");
+    cross.innerHTML = "<i></i>";
+    hero.appendChild(cross);
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      cross.style.left = (e.clientX - r.left) + "px";
+      cross.style.top = (e.clientY - r.top) + "px";
+      cross.style.opacity = "1";
+    });
+    hero.addEventListener("pointerleave", function () { cross.style.opacity = "0"; });
+  }
+
+  /* chip 漣漪 */
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if (!chip || reduced) return;
+    var r = chip.getBoundingClientRect();
+    var rip = document.createElement("span");
+    rip.className = "fx-ripple";
+    var size = Math.max(r.width, r.height);
+    rip.style.width = rip.style.height = size + "px";
+    rip.style.left = (e.clientX - r.left - size / 2) + "px";
+    rip.style.top = (e.clientY - r.top - size / 2) + "px";
+    chip.appendChild(rip);
+    setTimeout(function () { rip.remove(); }, 600);
+  });
+
+  /* 價格變動彈跳 */
+  if (!reduced && "MutationObserver" in window) {
+    ["from-one", "from-vod", "stat-price"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      new MutationObserver(function () {
+        el.classList.remove("fx-pop");
+        void el.offsetWidth;
+        el.classList.add("fx-pop");
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    });
+  }
 })();
 </script>
 </body>
