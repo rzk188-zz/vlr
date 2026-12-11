@@ -1,0 +1,6 @@
+name = "vlr-discord-worker"
+main = "discord-worker/worker.js"
+compatibility_date = "2024-11-01"
+
+# Secrets 在 Cloudflare 後臺設定，不要寫在這裡：
+#   DISCORD_BOT_TOKEN / DISCORD_PUBLIC_KEY / DISCORD_CHANNEL_ID / GITHUB_TOKEN
