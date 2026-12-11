@@ -1000,12 +1000,6 @@ nav.fx-scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .hero-img{will-change:transform;transition:transform .25s ease-out}
 .hero h1 span{background:linear-gradient(100deg,var(--red) 20%,#ff8a94 45%,var(--red) 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxShine 3.2s linear infinite}
 @keyframes fxShine{to{background-position:-220% 0}}
-/* 跑馬燈 */
-.fx-marquee{background:var(--red);color:#fff;overflow:hidden;padding:9px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 10px 24px rgba(255,70,85,.25)}
-.fx-marquee .fx-track{display:flex;width:max-content;animation:fxScroll 26s linear infinite}
-.fx-marquee:hover .fx-track{animation-play-state:paused}
-.fx-marquee span{font-family:'Barlow Condensed','Noto Sans TC',sans-serif;font-weight:700;letter-spacing:.14em;font-size:1rem;padding:0 18px;white-space:nowrap}
-@keyframes fxScroll{to{transform:translateX(-50%)}}
 /* 捲動進場 */
 .fx-reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.9,.3,1)}
 .fx-reveal.fx-in{opacity:1;transform:none}
@@ -1077,16 +1071,12 @@ section{scroll-margin-top:76px}
 .chip{position:relative;overflow:hidden}
 .fx-ripple{position:absolute;border-radius:50%;background:rgba(255,70,85,.35);transform:scale(0);animation:fxRipple .55s ease-out forwards;pointer-events:none}
 @keyframes fxRipple{to{transform:scale(2.6);opacity:0}}
-/* 第二條跑馬燈（深藍反向） */
-.fx-marquee.rev{background:var(--navy);transform:rotate(.6deg) scale(1.02);box-shadow:none}
-.fx-marquee.rev .fx-track{animation-direction:reverse}
-.fx-marquee.rev span{color:#ffb3ba}
 /* 斜紋裝飾 */
 .fx-slashes{position:absolute;right:-30px;top:24px;width:180px;height:90px;background:repeating-linear-gradient(115deg,rgba(255,70,85,.16) 0 10px,transparent 10px 26px);pointer-events:none;animation:fxSlash 6s ease-in-out infinite alternate}
 @keyframes fxSlash{from{transform:translateX(0)}to{transform:translateX(-16px)}}
 @media (prefers-reduced-motion:reduce){
   .fx-reveal{opacity:1;transform:none;transition:none}
-  .fx-marquee .fx-track,.hero::before,.hero h1 span,.skills-sec::before,.steps-sec::before{animation:none}
+  .hero::before,.hero h1 span,.skills-sec::before,.steps-sec::before{animation:none}
   .tcard,.course,.skill,.portrait img,.course .cimg img{transition:none}
   .hero-eyebrow,.hero h1,.hero .desc,.hero .seg,.hero-stats,.hero-img,.tcard,.course[aria-pressed="true"],.fx-slashes{animation:none}
   html{scroll-behavior:auto}
@@ -1096,17 +1086,7 @@ section{scroll-margin-top:76px}
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 跑馬燈 */
   var hero = document.querySelector(".hero");
-  if (hero) {
-    var words = ["1 對 1 教學", "VOD 檢討", "競技雙排", "娛樂陪玩", "新手陪練", "語音陪聊", "VALORANT COACHING"];
-    var seg = words.map(function (w) { return "<span>" + w + " ✦</span>"; }).join("");
-    var marquee = document.createElement("div");
-    marquee.className = "fx-marquee";
-    marquee.setAttribute("aria-hidden", "true");
-    marquee.innerHTML = '<div class="fx-track">' + seg + seg + "</div>";
-    hero.after(marquee);
-  }
 
   /* hero 光暈跟隨滑鼠 + 圖片視差 */
   var heroImg = document.querySelector(".hero-img");
@@ -1224,18 +1204,6 @@ section{scroll-margin-top:76px}
     var max = h.scrollHeight - h.clientHeight;
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
   }, { passive: true });
-
-  /* 第二條跑馬燈（footer 前） */
-  var footer = document.querySelector("footer");
-  if (footer) {
-    var words2 = ["實戰覆盤", "瞄準訓練", "道具教學", "殘局處理", "溝通指揮", "段位衝分", "PLAY TOGETHER"];
-    var seg2 = words2.map(function (w) { return "<span>" + w + " ✦</span>"; }).join("");
-    var m2 = document.createElement("div");
-    m2.className = "fx-marquee rev";
-    m2.setAttribute("aria-hidden", "true");
-    m2.innerHTML = '<div class="fx-track">' + seg2 + seg2 + "</div>";
-    footer.before(m2);
-  }
 
   /* hero 斜紋裝飾 */
   if (hero) {
